@@ -85,9 +85,11 @@ switch(event.key){
 }
 }
 
-onmousedown = function(event){
+onmousemove = function(event) {
 mouse.x = event.clientX
 mouse.y = event.clientY
+}
+onmousedown = function(event){
 mouse.isPressed = true
 }
 onmouseup = function(event){

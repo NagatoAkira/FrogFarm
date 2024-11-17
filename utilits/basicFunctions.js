@@ -12,3 +12,16 @@ function getDeviceType() {
         return 'Desktop';  
     }  
 }
+// Get Distance between two dots in space
+function getDistance(x1,y1,x2,y2){
+	return Math.sqrt((x2-x1)**2+(y2-y1)**2)
+}
+// Get Vector between two dots in space
+function getVector(x1,y1,x2,y2){
+	let dist = getDistance(x1,y1,x2,y2)
+	if(dist!=0){
+		return {x:(x2-x1)/dist,y:(y2-y1)/dist}
+	}else{
+		return {x:0,y:0}
+	}
+}

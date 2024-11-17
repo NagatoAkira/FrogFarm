@@ -8,6 +8,7 @@ var scene = new Scene()
 var camera = new Camera()
 
 var player = new Player()
+var tongue = new Tongue()
 
 const fps = 60
 function main(){
@@ -15,11 +16,15 @@ function main(){
 	window.requestAnimationFrame(main)
 	}, 1000/fps)
 	gameUpdate()
-	scene.update()
-	camera.update()
+
 
 	player.update()
+	camera.update()
 
+	tongue.update()
+	scene.update()
+	
+	
 	mouse.isClicked = false // To register click of mouse
 	defineMapDirection() // Define Direction for Player
 }

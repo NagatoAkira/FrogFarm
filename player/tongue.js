@@ -1,7 +1,11 @@
 class Tongue{
 	constructor(){
 		this.self = new GameObject(player.self.x,player.self.y,50,50)
+		this.self.tag = "player"
+
 		this.speed = 8
+
+		this.currentGameObject = null // Gameobject which nearby tongue
 	}
 	move(){
 		let vec = null
@@ -23,7 +27,19 @@ class Tongue{
 			this.self.y = player.self.y
 		}
 	}
+	detectGameObject(){ // If player pressed mouse, tongue detects what gameobject nearby
+		if(mouse.isPressed){
+		for(let rnd in scene.render){
+			rnd = scene.render[rnd]
+			if(getDistance(rnd.x, rnd.y, this.self.x, this.self.y) < this.speed){
+				this.currentGameObject = rnd
+				return null
+			}
+		}
+		}
+	}
 	update(){
 		this.move()
+		this.detectGameObject()
 	}
 }

@@ -4,7 +4,6 @@ ctx = canvas.getContext('2d')
 canvas.height = window.innerHeight
 canvas.width = window.innerWidth
 
-
 // Scene,camera,player and tongue must be global
 var scene = new Scene()
 var camera = new Camera()
@@ -22,12 +21,12 @@ function main(){
 	gameUpdate()
 
 
-	player.update()
+	player.move()
 	camera.update()
 
 	tongue.update()
+	player.update()
 	scene.update()
-	
 	
 	mouse.isClicked = false // To register click of mouse
 	defineMapDirection() // Define Direction for Player

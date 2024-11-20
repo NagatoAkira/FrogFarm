@@ -5,7 +5,7 @@ class Scene{
 	}
 	draw(){
 		for(let rnd in this.render){
-			this.render[rnd].drawGizmos()
+			this.render[rnd].update()
 		}
 	}
 	detectRenderable(){ // Detect all gameobjects which must be rendered

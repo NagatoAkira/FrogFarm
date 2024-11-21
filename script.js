@@ -24,8 +24,8 @@ function main(){
 	player.move()
 	camera.update()
 
-	tongue.update()
 	player.update()
+	tongue.update()
 	scene.update()
 	
 	mouse.isClicked = false // To register click of mouse

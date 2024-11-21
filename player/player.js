@@ -2,7 +2,8 @@ class Player{
 	constructor(){
 		this.self = new GameObject(canvas.width/2,canvas.height/2,40,40,
 								  {body:{path:"sprites//animations//idle.png",x:0, y:40},
-								   head:{path:"sprites//animations//head.png",x:0, y:0}},
+								   head:{path:"sprites//animations//head.png",x:0, y:0},
+								   openmouth:{path:"sprites//animations//openedmouth.png",x:0,y:0}},
 								  {run:{path:"sprites//animations//run.png",
 								  frames:15,w:150,h:150,x:0,y:40},
 								  openmouth:{path:"sprites//animations//openmouth.png",
@@ -27,21 +28,63 @@ class Player{
 		let w,h
 		w = 80
 		h = 80
+
 		// Make Screen Flip
+		if(mouse.isPressed){
+			if(player.self.x - mouse.x > 0){
+				this.self.flip = true
+			}else{
+				this.self.flip = false
+			}
+		}else{
 		if(this.velocity.x < 0){
 			this.self.flip = true
 		}
-		// Frog Body
 		if(this.velocity.x > 0){
 			this.self.flip = false
 		}
+		}
+
+		// Frog Body
 		if(this.velocity.x != 0 || this.velocity.y != 0){
-			this.self.animate("run",w,h)
+			if(mouse.isPressed && Math.abs(this.velocity.x+mouse.x) > Math.abs(mouse.x)){
+				this.self.animate("run",w,h)
+			}else{
+				this.self.animate("run",w,h,true)
+			}
 		}else{
 			this.self.draw("body",w,h)
 		}
+		// Tongue Start
+		ctx.beginPath()
+		if(this.self.flip){
+			ctx.arc(player.self.x+8, player.self.y, 12, 0, 2 * Math.PI, false)
+		}else{
+			ctx.arc(player.self.x-8, player.self.y, 12, 0, 2 * Math.PI, false)
+		}
+		ctx.fillStyle = '#EC6C6C'
+		ctx.fill()
 		// Frog Head
-		this.self.draw("head",w,h)
+		if(mouse.isPressed){
+			if(this.self.animations["openmouth"].curr == this.self.animations["openmouth"].max-1){
+			   this.self.animations["openmouth"].curr = Infinity
+			}
+			if(this.self.animations["openmouth"].curr > this.self.animations["openmouth"].max-1){
+			   this.self.draw("openmouth",w,h)
+			}else{
+			   this.self.animate("openmouth",w,h)
+			}
+		}else if(getDistance(this.self.x, this.self.y, tongue.self.x, tongue.self.y)>this.speed){
+			this.self.draw("openmouth",w,h)
+			this.self.animations["openmouth"].curr = this.self.animations["openmouth"].max-1 // Return previus parameters
+		}
+		else{
+			if(this.self.animations["openmouth"].curr > 0){
+				this.self.animate("openmouth",w,h,true)
+			}else{
+				this.self.draw("head",w,h)
+			}
+		}
 	}
 	update(){
 		this.animate()

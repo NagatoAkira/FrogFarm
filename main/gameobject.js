@@ -52,7 +52,7 @@ class GameObject{
 		}
 
 	}
-	animate(name,w,h){
+	animate(name,w,h,invert=false){
 		try{
 			ctx.save()
 			ctx.translate(this.x,0)
@@ -69,8 +69,14 @@ class GameObject{
 			}
 			ctx.drawImage(img,anim.w*anim.curr, 0, anim.w, anim.h, -w/2+anim.x,this.y-h/2+anim.y, w, h)
 			ctx.restore()
+
+			if(invert){
+			if(anim.curr == 0){anim.curr = anim.max-1}
+			anim.curr--
+			}else{
 			if(anim.curr == anim.max-1){anim.curr = 0}
 			anim.curr++
+			}
 		}catch{
 			console.log("Something wrong here")
 			return null

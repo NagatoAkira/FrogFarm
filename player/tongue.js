@@ -7,6 +7,15 @@ class Tongue{
 
 		this.currentGameObject = null // Gameobject which nearby tongue
 	}
+	blockmove(){
+		let dist = getDistance(player.self.x, player.self.y, this.self.x, this.self.y)
+		let radius = 250
+		if(dist > radius){
+			let vec = getVector(player.self.x, player.self.y, this.self.x, this.self.y)
+			this.self.x = player.self.x + vec.x * (radius-0.09)
+			this.self.y = player.self.y + vec.y * (radius-0.09)
+		}
+	}
 	move(){
 		let vec = null
 		if(mouse.isPressed){
@@ -38,8 +47,26 @@ class Tongue{
 		}
 		}
 	}
+	animate(){
+		if(player.self.animations["openmouth"].curr == 0){return null}
+		// Draw Middle of Tongue
+		ctx.beginPath()
+		ctx.moveTo(player.self.x, player.self.y)
+		ctx.lineTo(this.self.x, this.self.y)
+		ctx.lineWidth = 8
+		ctx.strokeStyle = '#EC6C6C'
+		ctx.stroke()
+		ctx.lineWidth = 1
+		// Draw End of Tongue
+		ctx.beginPath()
+		ctx.arc(this.self.x, this.self.y, 10, 0, 2 * Math.PI, false)
+		ctx.fillStyle = '#EC6C6C'
+		ctx.fill()
+	}
 	update(){
+		this.blockmove()
 		this.move()
+		this.animate()
 		this.detectGameObject()
 	}
 }

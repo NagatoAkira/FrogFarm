@@ -3,7 +3,7 @@ class Tongue{
 		this.self = new GameObject(player.self.x,player.self.y,20,20)
 		this.self.tag = "player"
 
-		this.speed = 8
+		this.speed = 10
 
 		this.currentGameObject = null // Gameobject which nearby tongue
 	}

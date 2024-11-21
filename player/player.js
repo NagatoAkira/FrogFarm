@@ -12,7 +12,7 @@ class Player{
 
 		this.velocity = {x:0,y:0}
 
-		this.speed = 6
+		this.speed = 7
 
 		 
 	}
@@ -74,7 +74,7 @@ class Player{
 			}else{
 			   this.self.animate("openmouth",w,h)
 			}
-		}else if(getDistance(this.self.x, this.self.y, tongue.self.x, tongue.self.y)>this.speed){
+		}else if(getDistance(this.self.x, this.self.y, tongue.self.x, tongue.self.y)>this.speed*1.5){
 			this.self.draw("openmouth",w,h)
 			this.self.animations["openmouth"].curr = this.self.animations["openmouth"].max-1 // Return previus parameters
 		}

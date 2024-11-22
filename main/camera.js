@@ -4,6 +4,7 @@ class Camera{
 		this.y = canvas.height/2
 
 		this.gameobjects = []
+		this.dropobjects = [] // Collectable objects 
 	}
 	move(x,y){
 		for(let obj in this.gameobjects){
@@ -32,6 +33,11 @@ class Camera{
 				gmobj.x -= player.velocity.x * player.speed
 				gmobj.y += player.velocity.y * player.speed
 			}
+		}
+		for(let drp in this.dropobjects){
+			let drpobj = this.dropobjects[drp]
+			drpobj.x -= player.velocity.x * player.speed
+			drpobj.y += player.velocity.y * player.speed
 		}
 		}
 	}

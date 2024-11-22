@@ -2,10 +2,15 @@ class Scene{
 	constructor(){
 		this.gameobjects = [] // Absolutely all gameobjects
 		this.render = [] // Gameobjects which must be rendered by scene
+
+		this.dropobjects = [] // Collectable objects 
 	}
 	draw(){
 		for(let rnd in this.render){
 			this.render[rnd].update()
+		}
+		for(let drp in this.dropobjects){
+			this.dropobjects[drp].update()
 		}
 	}
 	detectRenderable(){ // Detect all gameobjects which must be rendered

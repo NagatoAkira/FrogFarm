@@ -1,10 +1,14 @@
 class GameObject{
 	constructor(x=0,y=0,width=0,height=0,images={none:{path:"none",x:0,y:0}},animations={none:{path:"none",frames:0,w:0,h:0,x:0,y:0}}){
+		this.id = parseInt(10**16*Math.random())
+
 		this.x = x
 		this.y = y
 
 		this.width = width
 		this.height = height
+
+		this.color = 'green'
 
 		// Static Object (without animation)
 		this.images = {}
@@ -27,8 +31,34 @@ class GameObject{
 		scene.gameobjects.push(this)
 		camera.gameobjects.push(this)
 	}
+	detectCollisionState(gameobject){
+		let gmobj = gameobject
+		if(gmobj!=null){
+			let dots01,dots02
+			if((this.width + this.height)/2 < (gmobj.width+gmobj.height)/2){
+				dots01 = {x:[this.x-this.width/2, this.x+this.width/2],y:[this.y-this.height/2,this.y+this.height/2]}
+				dots02 = {x:[gmobj.x-gmobj.width/2, gmobj.x+gmobj.width/2],y:[gmobj.y-gmobj.height/2,gmobj.y+gmobj.height/2]}
+			}
+			else{
+				dots01 = {x:[gmobj.x-gmobj.width/2, gmobj.x+gmobj.width/2],y:[gmobj.y-gmobj.height/2,gmobj.y+gmobj.height/2]}
+				dots02 = {x:[this.x-this.width/2, this.x+this.width/2],y:[this.y-this.height/2,this.y+this.height/2]}
+			}
+			for(let x1 in dots01.x){
+			x1 = dots01.x[x1]
+			for(let y1 in dots01.y){
+			y1 = dots01.y[y1]
+				if(x1 > dots02.x[0] && x1 < dots02.x[1]){
+				if(y1 > dots02.y[0] && y1 < dots02.y[1]){
+					return true
+				}
+				}
+			}
+			}
+			return false
+		}
+	}
 	drawGizmos(){
-		ctx.strokeStyle = "green"
+		ctx.strokeStyle = this.color
 		ctx.strokeRect(this.x-this.width/2, this.y-this.height/2, this.width, this.height)
 	}
 	draw(name,w,h){
@@ -48,9 +78,9 @@ class GameObject{
 			ctx.drawImage(img.img,-w/2+img.x,this.y-h/2+img.y,w,h)
 			ctx.restore()
 		}catch{
+		console.log("Something wrong in 'draw' gameobject method")
 		return null
 		}
-
 	}
 	animate(name,w,h,invert=false){
 		try{
@@ -78,7 +108,7 @@ class GameObject{
 			anim.curr++
 			}
 		}catch{
-			console.log("Something wrong here")
+			console.log("Something wrong in 'animate' gameobject method")
 			return null
 		}
 	}

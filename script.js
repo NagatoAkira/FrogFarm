@@ -11,7 +11,8 @@ var camera = new Camera()
 var player = new Player()
 var tongue = new Tongue()
 
-var test = new GameObject(150,150,20,20)
+var test = new EnvironmentObject(150,150,50,80,50)
+var drop = new DropObject(250,250,25,25)
 
 const fps = 60
 function main(){
@@ -32,6 +33,7 @@ function main(){
 	defineMapDirection() // Define Direction for Player
 }
 setInterval(()=>{
+	tongue.subprocess()
 	scene.subprocess()
 	camera.subprocess()
 },500)

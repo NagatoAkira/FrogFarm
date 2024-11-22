@@ -3,6 +3,7 @@ class Tongue{
 		this.self = new GameObject(player.self.x,player.self.y,20,20)
 		this.self.tag = "player"
 
+		this.damage = 5
 		this.speed = 10
 
 		this.currentGameObject = null // Gameobject which nearby tongue
@@ -37,12 +38,43 @@ class Tongue{
 		}
 	}
 	detectGameObject(){ // If player pressed mouse, tongue detects what gameobject nearby
+		let obj = this.currentGameObject
 		if(mouse.isPressed){
+			// If Detected GameObject too far from tongue clear it
+			if(obj != null){
+			if(!this.self.detectCollisionState(obj)){
+				obj.color = 'green'
+				this.currentGameObject = null
+			}	
+			}
+		// Main Part to detect GameObject
 		for(let rnd in scene.render){
 			rnd = scene.render[rnd]
-			if(getDistance(rnd.x, rnd.y, this.self.x, this.self.y) < this.speed){
+			if(rnd.id == player.self.id){continue}
+			if(rnd.id != this.self.id){
+			if(this.self.detectCollisionState(rnd)){
 				this.currentGameObject = rnd
-				return null
+				break
+			}
+			}
+		}
+		}else{
+			if(obj != null){
+				obj.color = 'green'
+				this.currentGameObject = null
+			}
+		}
+	}
+	giveDamage(){
+		let obj = this.currentGameObject
+		if(obj != null){
+			obj.color = 'red'
+		if(obj.hp != null && obj.hp > 0){
+			if(obj.tag == "environmentobject"){
+				obj.hp -= this.damage
+				if(obj.hp < 0){
+					obj.hp = 0
+				}
 			}
 		}
 		}
@@ -68,5 +100,8 @@ class Tongue{
 		this.move()
 		this.animate()
 		this.detectGameObject()
+	}
+	subprocess(){
+		this.giveDamage()
 	}
 }

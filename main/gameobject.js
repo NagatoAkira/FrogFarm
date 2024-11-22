@@ -28,6 +28,8 @@ class GameObject{
 
 		this.flip = false
 
+		this.isVisible = true
+
 		scene.gameobjects.push(this)
 		camera.gameobjects.push(this)
 	}
@@ -62,6 +64,7 @@ class GameObject{
 		ctx.strokeRect(this.x-this.width/2, this.y-this.height/2, this.width, this.height)
 	}
 	draw(name,w,h){
+		if(!this.isVisible){return}
 		try{
 			ctx.save()
 			ctx.translate(this.x,0)
@@ -83,6 +86,7 @@ class GameObject{
 		}
 	}
 	animate(name,w,h,invert=false){
+		if(!this.isVisible){return}
 		try{
 			ctx.save()
 			ctx.translate(this.x,0)
@@ -97,14 +101,14 @@ class GameObject{
 				w = img.width
 				h = img.height
 			}
-			ctx.drawImage(img,anim.w*anim.curr, 0, anim.w, anim.h, -w/2+anim.x,this.y-h/2+anim.y, w, h)
+			ctx.drawImage(img,anim.w*parseInt(anim.curr), 0, anim.w, anim.h, -w/2+anim.x,this.y-h/2+anim.y, w, h)
 			ctx.restore()
 
 			if(invert){
-			if(anim.curr == 0){anim.curr = anim.max-1}
+			if(anim.curr <= 0){anim.curr = anim.max-1}
 			anim.curr--
 			}else{
-			if(anim.curr == anim.max-1){anim.curr = 0}
+			if(anim.curr >= anim.max-1){anim.curr = 0}
 			anim.curr++
 			}
 		}catch{
@@ -113,6 +117,7 @@ class GameObject{
 		}
 	}
 	update(){
+		if(!this.isVisible){return}
 		this.drawGizmos()
 	}
 }

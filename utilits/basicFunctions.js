@@ -25,3 +25,18 @@ function getVector(x1,y1,x2,y2){
 		return {x:0,y:0}
 	}
 }
+
+// Timer but instead seconds - frames
+class FrameTimer{
+	constructor(){
+		this.frames = 0
+	}
+	activate(frames){
+		if(frames>this.frames){
+			this.frames++
+		}
+	}
+	recharge(){
+		this.frames = 0
+	}
+}

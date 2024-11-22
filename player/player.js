@@ -1,6 +1,6 @@
 class Player{
 	constructor(){
-		this.self = new GameObject(canvas.width/2,canvas.height/2,40,40,
+		this.self = new GameObject(canvas.width/2,canvas.height/2,35,35,
 								  {body:{path:"sprites//animations//idle.png",x:0, y:40},
 								   head:{path:"sprites//animations//head.png",x:0, y:0},
 								   openmouth:{path:"sprites//animations//openedmouth.png",x:0,y:0}},

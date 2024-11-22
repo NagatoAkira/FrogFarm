@@ -11,8 +11,7 @@ var camera = new Camera()
 var player = new Player()
 var tongue = new Tongue()
 
-var test = new EnvironmentObject(150,150,50,80,50)
-var drop = new DropObject(250,250,25,25)
+var tree = new Tree(150,150,50,80,50)
 
 const fps = 60
 function main(){
@@ -25,8 +24,10 @@ function main(){
 	player.move()
 	camera.update()
 
+	tree.update()
 	player.update()
 	tongue.update()
+
 	scene.update()
 	
 	mouse.isClicked = false // To register click of mouse

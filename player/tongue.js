@@ -7,6 +7,7 @@ class Tongue{
 		this.speed = 10
 
 		this.currentGameObject = null // Gameobject which nearby tongue
+		this.isRegister = true // Make Register Inner Game Actions
 	}
 	blockmove(){
 		let dist = getDistance(player.self.x, player.self.y, this.self.x, this.self.y)
@@ -38,6 +39,7 @@ class Tongue{
 		}
 	}
 	detectGameObject(){ // If player pressed mouse, tongue detects what gameobject nearby
+		if(!this.isRegister){return}
 		let obj = this.currentGameObject
 		if(mouse.isPressed){
 			// If Detected GameObject too far from tongue clear it
@@ -66,6 +68,7 @@ class Tongue{
 		}
 	}
 	giveDamage(){
+		if(!this.isRegister){return}
 		let obj = this.currentGameObject
 		if(obj != null){
 			obj.color = 'red'

@@ -9,19 +9,21 @@ class NatureObject{
 
 class Tree{
 	constructor(x,y){
-		this.self = new NatureObject(x,y,30,80,20,"sprites/nature/tree.svg")
-		this.prime = this.self.self
+		this.prime = new NatureObject(x,y,30,80,20,"sprites/nature/tree.svg")
+		this.self = this.prime.self
+		this.self.circle.radius *= 1.5
+
 		this.drop = new DropObject('wood',x,y+20,30,30,Math.random()>0.5 ? 4: -4,"sprites/nature/tree.svg")
 	}
 	destroyitself(){
-		if(this.prime.isVisible && this.prime.hp == 0){
-			this.prime.isVisible = false
+		if(this.self.isVisible && this.self.hp == 0){
+			this.self.isVisible = false
 			this.drop.isVisible = true	
 		}
 	}
 	draw(){
-		if(!this.prime.isVisible){return}
-		this.prime.draw("self")
+		if(!this.self.isVisible){return}
+		this.self.draw("self")
 	}
 	update(){
 		this.destroyitself()

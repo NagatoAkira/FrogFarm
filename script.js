@@ -8,11 +8,14 @@ canvas.width = window.innerWidth
 var scene = new Scene()
 var camera = new Camera()
 
+// Every object which type of "GameObject" must contain basis in variable "self" 
 var player = new Player()
 var tongue = new Tongue()
+var tree = new Tree(150,150,50,80,50)
+
 var inventory = new Inventory()
 
-var tree = new Tree(150,150,50,80,50)
+var updategameobjects = [player,tongue,tree] // It needs to sort all gameobjects for overlapping
 
 const fps = 60
 function main(){
@@ -21,13 +24,13 @@ function main(){
 	}, 1000/fps)
 	gameUpdate()
 
-
 	player.move()
+	player.collide()
 	camera.update()
 
-	tree.update()
-	player.update()
-	tongue.update()
+	updategameobjects.forEach((gmobj)=>{gmobj.update()})
+	updategameobjects.sort((a,b)=>a.self.y-b.self.y)
+
 	inventory.update()
 
 	scene.update()

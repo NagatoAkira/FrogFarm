@@ -8,6 +8,8 @@ class GameObject{
 		this.width = width
 		this.height = height
 
+		this.circle = {x:0, y:0, radius:this.width<this.height ? this.width/2 : this.height/2, isVisible:true} // Local parameters
+
 		this.color = 'green'
 
 		// Static Object (without animation)
@@ -29,6 +31,9 @@ class GameObject{
 		this.flip = false
 
 		this.isVisible = true
+
+		this.collision = {}
+		this.collision.type = "round" // can be "round" or "square"
 
 		scene.gameobjects.push(this)
 		camera.gameobjects.push(this)
@@ -62,6 +67,9 @@ class GameObject{
 	drawGizmos(){
 		ctx.strokeStyle = this.color
 		ctx.strokeRect(this.x-this.width/2, this.y-this.height/2, this.width, this.height)
+		if(this.circle.isVisible){
+			drawCircle(this.x+this.circle.x,this.y+this.circle.y, this.circle.radius)
+		}
 	}
 	draw(name,w,h){
 		if(!this.isVisible){return}

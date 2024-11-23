@@ -17,7 +17,7 @@ class Scene{
 		this.render = []
 		for(let obj in this.gameobjects){
 			// Distance between player and screen borders for render
-			let dist = (canvas.height>canvas.width ? canvas.height : canvas.width)*1.2
+			let dist = (canvas.height>canvas.width ? canvas.height : canvas.width)+100
 			let gmobj = this.gameobjects[obj]
 			if(getDistance(gmobj.x, gmobj.y, canvas.width/2, canvas.height/2)<dist){
 				this.render.push(this.gameobjects[obj])

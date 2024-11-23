@@ -9,6 +9,7 @@ class Player{
 								  openmouth:{path:"sprites//animations//openmouth.png",
 								  frames:10,w:150,h:150,x:0,y:0}})
 		this.self.tag = "player"
+		this.self.circle.isVisible = false
 
 		this.velocity = {x:0,y:0}
 
@@ -23,6 +24,28 @@ class Player{
 
 		this.velocity.x = vec.x
 		this.velocity.y = vec.y
+	}
+	collide(){
+		let gmobj,tmp
+		tmp = Infinity
+		for(let rnd in scene.render){
+			rnd = scene.render[rnd]
+			if(rnd.tag == "player"){continue}
+			let dist = getDistance(this.self.x, this.self.y, rnd.x, rnd.y)
+			if(dist < tmp){
+				tmp = dist
+				gmobj = rnd
+			}
+		}
+		if(gmobj!=null){
+			if(gmobj.collision.type == 'round'){
+				if(getDistance(gmobj.circle.x+gmobj.x, gmobj.circle.y+gmobj.y, this.self.x ,this.self.y) < gmobj.circle.radius){
+					let vec = getVector(gmobj.x, gmobj.y, this.self.x, this.self.y)
+					this.self.x = gmobj.x + vec.x*gmobj.circle.radius + 0.09
+					this.self.y = gmobj.y + vec.y*gmobj.circle.radius + 0.09
+				}
+			}
+		}
 	}
 	animate(){
 		let w,h

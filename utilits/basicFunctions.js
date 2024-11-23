@@ -25,6 +25,14 @@ function getVector(x1,y1,x2,y2){
 		return {x:0,y:0}
 	}
 }
+// Draw Cirlce
+function drawCircle(x,y,radius){
+ctx.strokeStyle = 'green'
+ctx.beginPath()
+ctx.arc(x,y,radius,0,Math.PI*2)
+ctx.stroke()
+ctx.closePath()
+}
 
 // Timer but instead seconds - frames
 class FrameTimer{

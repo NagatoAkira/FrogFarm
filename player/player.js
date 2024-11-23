@@ -37,7 +37,7 @@ class Player{
 				gmobj = rnd
 			}
 		}
-		if(gmobj!=null){
+		if(gmobj!=null && gmobj.isVisible){
 			if(gmobj.collision.type == 'round'){
 				if(getDistance(gmobj.circle.x+gmobj.x, gmobj.circle.y+gmobj.y, this.self.x ,this.self.y) < gmobj.circle.radius){
 					let vec = getVector(gmobj.x, gmobj.y, this.self.x, this.self.y)

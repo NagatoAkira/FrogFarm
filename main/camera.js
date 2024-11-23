@@ -17,7 +17,7 @@ class Camera{
 		let dist = getDistance(canvas.width/2, canvas.height/2, player.self.x, player.self.y) // Distance between player and area borders
 		// Additional limits of borders for visibility of player 
 		let limit = (player.self.height>player.self.width ? player.self.height : player.self.width)*1.5
-		let radius = 300 // Radius where can be player
+		let radius = 200 // Radius where can be player
 		if(dist > radius){
 			let vec = getVector(canvas.width/2, canvas.height/2, player.self.x, player.self.y)
 			player.self.x = canvas.width/2 + vec.x*(radius-0.09)

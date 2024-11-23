@@ -9,9 +9,9 @@ class NatureObject{
 
 class Tree{
 	constructor(x,y){
-		this.self = new NatureObject(x,y,30,80,50,"sprites/nature/tree.svg")
+		this.self = new NatureObject(x,y,30,80,20,"sprites/nature/tree.svg")
 		this.prime = this.self.self
-		this.drop = new DropObject(x,y+20,30,30,Math.random()>0.5 ? 4: -4,"sprites/nature/tree.svg")
+		this.drop = new DropObject('wood',x,y+20,30,30,Math.random()>0.5 ? 4: -4,"sprites/nature/tree.svg")
 	}
 	destroyitself(){
 		if(this.prime.isVisible && this.prime.hp == 0){

@@ -10,6 +10,7 @@ var camera = new Camera()
 
 var player = new Player()
 var tongue = new Tongue()
+var inventory = new Inventory()
 
 var tree = new Tree(150,150,50,80,50)
 
@@ -27,6 +28,7 @@ function main(){
 	tree.update()
 	player.update()
 	tongue.update()
+	inventory.update()
 
 	scene.update()
 	

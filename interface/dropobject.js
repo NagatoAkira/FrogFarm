@@ -1,5 +1,7 @@
 class DropObject{
-	constructor(x,y,width,height,speed,image){
+	constructor(name,x,y,width,height,speed,image){
+		this.name = name
+
 		this.x = x
 		this.y = y
 
@@ -38,7 +40,7 @@ class DropObject{
 		if(this.isCatched){
 			if(getDistance(player.self.x, player.self.y,this.x, this.y) < tongue.speed){
 				this.isVisible = false
-				this.isCatched = false
+				inventory.add(this)
 			}
 			this.x = tongue.self.x
 			this.y = tongue.self.y

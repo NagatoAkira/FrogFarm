@@ -28,58 +28,58 @@ function defineMapDirection(){
 }
 
 onkeydown = function(event){
-switch(event.key){
-	case("ArrowUp"):
+switch(event.keyCode){
+	case(87):
 		map.key.up = true 
 		break
-	case("ArrowDown"):
+	case(83):
 		map.key.down = true 
 		break
-	case("ArrowRight"):
+	case(68):
 		map.key.right = true
 		break
-	case("ArrowLeft"):
+	case(65):
 		map.key.left = true 
 		break
-	case("w"):
+	case(38):
 		map.key.up = true 
 		break
-	case("s"):
+	case(40):
 		map.key.down = true
 		break
-	case("d"):
+	case(39):
 		map.key.right = true 
 		break
-	case("a"):
+	case(37):
 		map.key.left = true 
 		break
 }
 }
 
 onkeyup = function(event){
-switch(event.key){
-	case("ArrowUp"):
+switch(event.keyCode){
+	case(87):
 		map.key.up = false 
 		break
-	case("ArrowDown"):
+	case(83):
 		map.key.down = false 
 		break
-	case("ArrowRight"):
+	case(68):
 		map.key.right = false
 		break
-	case("ArrowLeft"):
+	case(65):
 		map.key.left = false 
 		break
-	case("w"):
+	case(38):
 		map.key.up = false 
 		break
-	case("s"):
+	case(40):
 		map.key.down = false
 		break
-	case("d"):
+	case(39):
 		map.key.right = false 
 		break
-	case("a"):
+	case(37):
 		map.key.left = false 
 		break
 }

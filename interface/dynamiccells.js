@@ -1,0 +1,52 @@
+class DynamicCells{ // Part of Inventory
+	initCells(){
+		let gap = 5
+		for(let i=0;i<this.limit;i++){
+			this.cells.push(new Cell(null,
+									 this.x-this.width-parseInt(this.limit/2)-gap*parseInt((this.limit-1)/2)+i*this.width+i*gap,
+									 this.y,
+									 this.width,
+									 this.height))
+		}
+	}
+	constructor(){
+		this.cells = []
+		this.limit = 3 // limit max capacity
+
+		// Size of every cell
+		this.width = 50
+		this.height = 50
+
+		// Position of all cells
+		this.x = window.innerWidth/2
+		this.y = window.innerHeight-this.height
+
+		// Initialize Cells
+		this.initCells()
+	}
+	findEmptyCell(){
+		for(let c in this.cells){
+			if(this.cells[c].content == null){
+				return this.cells[c]
+			}
+		}
+	}
+	findCell(name){
+		for(let c in this.cells){
+			if(this.cells[c].content != null){
+			if(this.cells[c].content.name == name){
+				return this.cells[c]
+			}
+			}
+		}
+	}
+	drawGizmos(){
+		for(let c in this.cells){
+			this.cells[c].drawGizmos()
+		}
+	}	
+	update(){
+		this.drawGizmos()
+		for(let c in this.cells){this.cells[c].update()}
+	}
+}

@@ -11,11 +11,12 @@ var camera = new Camera()
 // Every object which type of "GameObject" must contain basis in variable "self" 
 var player = new Player()
 var tongue = new Tongue()
-var tree = new Tree(150,150,50,80,50)
+var tree01 = new Tree(150,150,50,80,50)
+var tree02 = new Tree(150,250,50,80,50)
 
 var inventory = new Inventory()
 
-var updategameobjects = [player,tongue,tree] // It needs to sort all gameobjects for overlapping
+var updategameobjects = [player,tongue,tree01,tree02] // It needs to sort all gameobjects for overlapping
 
 const fps = 60
 function main(){

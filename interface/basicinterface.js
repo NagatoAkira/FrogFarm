@@ -1,7 +1,7 @@
 class ActiveCell{
 	constructor(){
-		this.self = null // Current activated cell
-		this.prev = null // Previous activated cell
+		this.prev = null // Start activated cell (keydown)
+		this.self = null // End activated cell (keyup)
 	}
 	drawGizmos(){
 		let gap = 5
@@ -23,7 +23,20 @@ class ActiveCell{
 		if(mouse.isClicked){ // Drag Objects with click
 		if(this.self!=null && this.prev!=null){
 			if(this.self.id != this.prev.id){
-				if(this.prev.content != null && this.self.content == null){
+				if(this.prev.content != null && this.self.content != null){ 
+					if(this.prev.content.name == this.self.content.name){ // If drag into cell with same object
+						this.prev.amount--
+						this.self.amount++
+						if(this.prev.amount <= 0){
+							this.prev.amount = 0
+							this.prev.content = null
+						}
+						this.prev = null
+						this.self = null
+					}
+				}
+				else
+				if(this.prev.content != null && this.self.content == null){ // If drag into empty cell
 					this.self.content = this.prev.content
 					this.prev.amount--
 					this.self.amount++
@@ -33,7 +46,7 @@ class ActiveCell{
 					}
 					this.prev = null
 					this.self = null
-				}
+				}	
 			}
 		}
 		}
@@ -78,18 +91,18 @@ class Cell{
 		return false
 	}
 	activate(){
-		if(mouse.isClicked){ // Deactivate by Click Mouse (mouseup)
-		if(this.isActivated("click")){
-			activecell.prev = activecell.self
-			activecell.self = this
-		}
-		}
-
 		if(mouse.isPressed){ // Activate by Press Mouse (mousedown)
 		if(this.isActivated("press")){
 			if(activecell.self == null){
 				activecell.self = this
 			}
+		}
+		}
+
+		if(mouse.isClicked){ // Deactivate by Click Mouse (mouseup)
+		if(this.isActivated("click")){
+			activecell.prev = activecell.self
+			activecell.self = this
 		}
 		}
 	}

@@ -1,6 +1,7 @@
 class ActiveCell{
 	constructor(){
-		this.self = null
+		this.self = null // Current activated cell
+		this.prev = null // Previous activated cell
 	}
 	drawGizmos(){
 		let gap = 5
@@ -12,13 +13,36 @@ class ActiveCell{
 	}
 	checkActive(){ // If mouse clicked out of any cell active cell must be equal to null
 		if(mouse.isClicked){
-			if(!this.self.isActive){
+			if(!this.self.isActivated("click")){
 				this.self = null
+				this.prev = null
 			}
 		}
-	} 
+	}
+	dragObject(){
+		if(mouse.isClicked){ // Drag Objects with click
+		if(this.self!=null && this.prev!=null){
+			if(this.self.id != this.prev.id){
+				if(this.prev.content != null && this.self.content == null){
+					this.self.content = this.prev.content
+					this.prev.amount--
+					this.self.amount++
+					if(this.prev.amount <= 0){
+						this.prev.amount = 0
+						this.prev.content = null
+					}
+					this.prev = null
+					this.self = null
+				}
+			}
+		}
+		}
+	}
 	update(){
 		if(this.self != null){
+			this.checkActive()
+			this.dragObject()
+
 			this.drawGizmos()
 		}
 	}
@@ -27,6 +51,8 @@ var activecell = new ActiveCell() // Global variable to storage activated cell
 
 class Cell{
 	constructor(dropobject,x,y,width,height){
+		this.id = parseInt(10**16*Math.random())
+
 		this.content = dropobject
 
 		this.amount = 0
@@ -37,11 +63,12 @@ class Cell{
 
 		this.width = width
 		this.height = height
-
-		this.isActive = false // It will be activated when player will click on it
 	}
-	isActivated(){
-		if(mouse.isClicked){
+	isActivated(by="click"){
+		let check
+		if(by=="click"){check = mouse.isClicked}
+		if(by=="press"){check = mouse.isPressed}
+		if(check){
 			if(mouse.x > this.x-this.width/2 && mouse.x < this.x+this.width/2){
 			if(mouse.y > this.y-this.height/2 && mouse.y < this.y+this.height/2){
 				return true
@@ -51,12 +78,18 @@ class Cell{
 		return false
 	}
 	activate(){
-		if(mouse.isClicked){
-		if(this.isActivated()){
-			this.isActive = true
+		if(mouse.isClicked){ // Deactivate by Click Mouse (mouseup)
+		if(this.isActivated("click")){
+			activecell.prev = activecell.self
 			activecell.self = this
-		}else{
-			this.isActive = false
+		}
+		}
+
+		if(mouse.isPressed){ // Activate by Press Mouse (mousedown)
+		if(this.isActivated("press")){
+			if(activecell.self == null){
+				activecell.self = this
+			}
 		}
 		}
 	}

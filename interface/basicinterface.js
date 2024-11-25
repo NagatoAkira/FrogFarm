@@ -2,6 +2,9 @@ class ActiveCell{
 	constructor(){
 		this.prev = null // Start activated cell (keydown)
 		this.self = null // End activated cell (keyup)
+
+		this.drag = {}
+		this.drag.timerbeforeShowPressedObject = new FrameTimer(10) // Timer to draw kept object
 	}
 	drawGizmos(){
 		let gap = 5
@@ -10,6 +13,24 @@ class ActiveCell{
 			ctx.strokeRect(this.self.x-this.self.width/2+gap,this.self.y-this.self.height/2+gap,
 						   this.self.width-gap*2,this.self.height-gap*2)
 		}
+
+		// Draw Dragged Object After Any Time
+		if(mouse.isPressed){
+			if(this.self != null){
+			if(this.drag.timerbeforeShowPressedObject.max <= this.drag.timerbeforeShowPressedObject.frames)
+			{
+				if(this.self.content != null){
+					let gap = 15
+					ctx.strokeStyle = "red"
+					ctx.strokeRect(mouse.x-this.self.width/2+gap, mouse.y-this.self.height/2+gap, 
+								   this.self.width-gap*2, this.self.height-gap*2)
+				}
+			}
+			}
+		}else{
+			this.drag.timerbeforeShowPressedObject.recharge()
+		}
+		this.drag.timerbeforeShowPressedObject.activate()
 	}
 	checkActive(){ // If mouse clicked out of any cell active cell must be equal to null
 		if(mouse.isClicked){

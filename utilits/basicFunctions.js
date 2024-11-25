@@ -36,11 +36,12 @@ ctx.closePath()
 
 // Timer but instead seconds - frames
 class FrameTimer{
-	constructor(){
+	constructor(timerEnd){
 		this.frames = 0
+		this.max = timerEnd
 	}
-	activate(frames){
-		if(frames>this.frames){
+	activate(){
+		if(this.max>this.frames){
 			this.frames++
 		}
 	}

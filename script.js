@@ -12,7 +12,7 @@ var camera = new Camera()
 var player = new Player()
 var tongue = new Tongue()
 var tree01 = new Tree(150,150,50,80,50)
-var tree02 = new Tree(150,250,50,80,50)
+var tree02 = new Tree(50,250,50,80,50)
 
 var inventory = new Inventory()
 

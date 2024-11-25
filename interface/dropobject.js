@@ -11,7 +11,7 @@ class DropObject{
 		this.Image = new Image()
 		this.Image.src = image
 
-		this.dropTimer = new FrameTimer()
+		this.dropTimer = new FrameTimer(20)
 		this.speed = speed // speed of fall
 
 		this.isCatched = false // Catched by Tongue
@@ -30,7 +30,7 @@ class DropObject{
 	animate(dir=1){ // Animate fall of object
 		this.x += (1-this.dropTimer.frames/20)**2 * dir * 0.5
 		this.y += (1-this.dropTimer.frames/20)**2 * Math.abs(dir) 
-		this.dropTimer.activate(20)
+		this.dropTimer.activate()
 	}
 	catch(){ // Catched by tongue
 		if(this.isVisible){

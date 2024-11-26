@@ -5,6 +5,7 @@ class ActiveCell{
 
 		this.drag = {}
 		this.drag.timerbeforeShowPressedObject = new FrameTimer(10) // Timer to draw kept object
+		this.drag.isPressed = false
 	}
 	drawGizmos(){
 		let gap = 5
@@ -13,24 +14,14 @@ class ActiveCell{
 			ctx.strokeRect(this.self.x-this.self.width/2+gap,this.self.y-this.self.height/2+gap,
 						   this.self.width-gap*2,this.self.height-gap*2)
 		}
-
-		// Draw Dragged Object After Any Time
-		if(mouse.isPressed){
-			if(this.self != null){
-			if(this.drag.timerbeforeShowPressedObject.max <= this.drag.timerbeforeShowPressedObject.frames)
-			{
-				if(this.self.content != null){
+		if(this.drag.isPressed){
+			if(this.self.content != null){
 					let gap = 15
 					ctx.strokeStyle = "red"
 					ctx.strokeRect(mouse.x-this.self.width/2+gap, mouse.y-this.self.height/2+gap, 
 								   this.self.width-gap*2, this.self.height-gap*2)
-				}
 			}
-			}
-		}else{
-			this.drag.timerbeforeShowPressedObject.recharge()
 		}
-		this.drag.timerbeforeShowPressedObject.activate()
 	}
 	checkActive(){ // If mouse clicked out of any cell active cell must be equal to null
 		if(mouse.isClicked){
@@ -40,12 +31,41 @@ class ActiveCell{
 			}
 		}
 	}
+	checkDragPress(){ // Register Dragged Object with Pressed mouse
+		if(mouse.isPressed){
+			if(this.self != null){
+			if(this.drag.timerbeforeShowPressedObject.max <= this.drag.timerbeforeShowPressedObject.frames &&
+			   this.self.isActivated("press"))
+			{
+				this.drag.isPressed = true
+			}
+			}
+		}else{
+			this.drag.timerbeforeShowPressedObject.recharge()
+			this.drag.isPressed = false
+		}
+		this.drag.timerbeforeShowPressedObject.activate()
+	}
 	dragObject(){
 		if(mouse.isClicked){ // Drag Objects with click
 		if(this.self!=null && this.prev!=null){
 			if(this.self.id != this.prev.id){
 				if(this.prev.content != null && this.self.content != null){ 
 					if(this.prev.content.name == this.self.content.name){ // If drag into cell with same object
+						if(this.drag.isPressed){ // If mouse pressed swap all objects from cells
+							if(this.self.amount + this.prev.amount > this.self.max){
+								this.self.amount = this.self.max
+								this.prev.amount = this.self.amount+this.prev.amount-this.self.max
+							}
+							else{
+								this.self.amount += this.prev.amount
+								this.prev.content = null
+								this.prev.amount = 0
+							}
+							this.prev = null
+							this.self = null
+							return
+						}
 						this.prev.amount--
 						this.self.amount++
 						if(this.prev.amount <= 0){
@@ -58,6 +78,15 @@ class ActiveCell{
 				}
 				else
 				if(this.prev.content != null && this.self.content == null){ // If drag into empty cell
+					if(this.drag.isPressed){ // If mouse pressed swap all objects from cells
+						this.self.content = this.prev.content
+						this.self.amount = this.prev.amount
+						this.prev.content = null
+						this.prev.amount = 0
+						this.prev = null
+						this.self = null
+						return
+					}
 					this.self.content = this.prev.content
 					this.prev.amount--
 					this.self.amount++
@@ -75,7 +104,9 @@ class ActiveCell{
 	update(){
 		if(this.self != null){
 			this.checkActive()
+
 			this.dragObject()
+			this.checkDragPress()
 
 			this.drawGizmos()
 		}

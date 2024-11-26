@@ -169,10 +169,45 @@ class Cell{
 			// Write amount of objects
 			ctx.font = "15px Roboto"
 			ctx.fillStyle = "black"
-			ctx.fillText(`${this.amount}`, this.x+12, this.y+19)	
+			ctx.fillText(`${this.amount}`, this.x+this.width/2-11, this.y+this.height/2-5)	
 		}
 	}
 	update(){
 		this.activate()
 	}
 }
+
+class Button{
+	constructor(x,y,width,height,icon){
+		this.x = x
+		this.y = y
+
+		this.width = width
+		this.height = height
+
+		this.icon = new Image()
+		if(icon!=null){this.icon.src=icon}
+
+		this.isVisible = true 
+	}
+	isActivated(){
+		if(mouse.isClicked){
+			if(mouse.x > this.x-this.width/2 && mouse.x < this.x+this.width/2){
+			if(mouse.y > this.y-this.height/2 && mouse.y < this.y+this.height/2){
+				return true
+			}
+			}
+		}
+		return false
+	}
+	drawGizmos(){
+		if(this.isVisible){
+			ctx.strokeStyle = "blue"
+			ctx.strokeRect(this.x-this.width/2, this.y-this.height/2, this.width, this.height) 
+		}
+	}
+	update(){
+		this.drawGizmos()
+	}
+}
+

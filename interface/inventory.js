@@ -1,5 +1,8 @@
 class Inventory{
 	initCells(){
+		let width,height
+		width = this.params.cell.width
+		height = this.params.cell.height
 		let w,h,gap
 		w = 3
 		h = 3
@@ -7,9 +10,9 @@ class Inventory{
 		for(let i=0; i<w; i++){
 		for(let j=0; j<h; j++){
 			this.cells.push(new Cell(null,
-							this.x-w/2*this.width-w/2*gap+i*this.width+i*gap,
-							this.y-h/2*this.height-h/2*gap+j*this.height+j*gap,
-							this.width,this.height))
+							this.x-parseInt(w/2)*width-parseInt(w/2)*gap+i*width+i*gap-120,
+							this.y-parseInt(h/2)*height-parseInt(h/2)*gap+j*height+j*gap+30,
+							width,height))
 		}
 		}
 	}
@@ -18,18 +21,21 @@ class Inventory{
 		this.limit = 9 // limit max capacity
 		
 		// Position of all inventory
-		this.x = 0
-		this.y = 0
+		this.x = window.innerWidth/2
+		this.y = window.innerHeight/2
 
 		// Size of Every Cell
-		this.width = 50
-		this.height = 50
+		this.params = {cell:{width:50, height:50}}
+		// Size of Inventory
+		this.width = 450
+		this.height = 250
 
 		// Visibility
 		this.isVisible = false
 
 		this.initCells()
-		this.dynamiccells = new DynamicCells()
+		this.dynamiccells = new DynamicCells(window.innerWidth/2, window.innerHeight-50)
+		this.copy_dynamiccells = new DynamicCells(this.x-120, this.y-85)
 	}
 	findEmptyCell(){
 		for(let c in this.cells){
@@ -63,8 +69,46 @@ class Inventory{
 	cell.content = drpobj
 	cell.amount++
 	}
+	drawGizmos(){
+		//ctx.fillStyle = "rgba(0,0,0,0.3)"
+		ctx.fillStyle = "rgb(220,220,220)"
+		ctx.fillRect(this.x-this.width/2, this.y-this.height/2, this.width, this.height)
+
+		for(let c in this.cells){
+			this.cells[c].drawGizmos()
+		} 
+	}
+	syncDynamicCells(){
+		if(this.isVisible && !this.dynamiccells.isLock){
+			for(let c in this.dynamiccells.cells){
+				this.copy_dynamiccells.cells[c].content = this.dynamiccells.cells[c].content
+				this.copy_dynamiccells.cells[c].amount = this.dynamiccells.cells[c].amount
+			}	
+		}
+		if(this.isVisible){
+			for(let c in this.dynamiccells.cells){
+				this.dynamiccells.cells[c].content = this.copy_dynamiccells.cells[c].content
+				this.dynamiccells.cells[c].amount = this.copy_dynamiccells.cells[c].amount
+			}
+		}
+		this.dynamiccells.isLock = this.isVisible
+	}
 	update(){
 		this.dynamiccells.update()
+		
+		if(this.isVisible){
+			this.drawGizmos()
+			for(let c in this.cells){
+				this.cells[c].update()
+			}
+			this.copy_dynamiccells.update()
+		}
+		this.syncDynamicCells()
+
 		activecell.update()
+
+		if(buttons.openInventory.isActivated()){
+			this.isVisible = !this.isVisible
+		} 
 	}
 }

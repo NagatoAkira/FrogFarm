@@ -14,6 +14,8 @@ var tongue = new Tongue()
 var tree01 = new Tree(150,150,50,80,50)
 var tree02 = new Tree(50,250,50,80,50)
 
+var buttons = {openInventory: new Button(window.innerWidth-80, window.innerHeight-55,100,50)}
+
 var inventory = new Inventory()
 
 var updategameobjects = [player,tongue,tree01,tree02] // It needs to sort all gameobjects for overlapping
@@ -31,6 +33,8 @@ function main(){
 
 	updategameobjects.forEach((gmobj)=>{gmobj.update()})
 	updategameobjects.sort((a,b)=>a.self.y-b.self.y)
+
+	for(let btn in buttons){buttons[btn].update()}
 
 	inventory.update()
 

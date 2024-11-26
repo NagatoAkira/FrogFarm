@@ -13,12 +13,15 @@ class Tree{
 		this.self = this.prime.self
 		this.self.circle.radius *= 1.5
 
-		this.drop = new DropObject('wood',x,y+20,30,30,Math.random()>0.5 ? 4: -4,"sprites/nature/tree.svg")
+		this.drop = [new DropObject('wood',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 4: -4,"sprites/nature/tree.svg"),
+					 new DropObject('wood',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 4: -4,"sprites/nature/tree.svg")]
 	}
 	destroyitself(){
 		if(this.self.isVisible && this.self.hp == 0){
 			this.self.isVisible = false
-			this.drop.isVisible = true	
+			for(let drp in this.drop){
+				this.drop[drp].isVisible = true
+			}	
 		}
 	}
 	draw(){

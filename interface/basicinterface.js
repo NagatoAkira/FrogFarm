@@ -1,8 +1,8 @@
 class ActiveCell{
 	constructor(){
-		this.prev = null // Start activated cell (keydown)
-		this.self = null // End activated cell (keyup)
-
+		this.self = null // Start activated cell (keydown)
+		this.prev = null // End activated cell (keyup) 
+		 
 		this.drag = {}
 		this.drag.timerbeforeShowPressedObject = new FrameTimer(10) // Timer to draw kept object
 		this.drag.isPressed = false
@@ -26,9 +26,10 @@ class ActiveCell{
 		}
 		}
 	}
-	checkActive(){ // If mouse clicked out of any cell active cell must be equal to null
+	checkActive(){ // If mouse clicked onto place where no cells
 		if(mouse.isClicked){
-			if(!this.self.isActivated("click")){
+			// Clear active cell if click was out of any cell
+			if(!this.self.isActive.by.click){
 				this.self = null
 				this.prev = null
 			}
@@ -80,8 +81,8 @@ class ActiveCell{
 						this.self = null
 					}
 				}
-				else
-				if(this.prev.content != null && this.self.content == null){ // If drag into empty cell
+			else
+			if(this.prev.content != null && this.self.content == null){ // If drag into empty cell
 					if(this.drag.isPressed){ // If mouse pressed swap all objects from cells
 						this.self.content = this.prev.content
 						this.self.amount = this.prev.amount
@@ -123,14 +124,16 @@ class Cell{
 	constructor(dropobject,x,y,width,height){
 		this.id = parseInt(10**16*Math.random())
 
-		this.content = dropobject
+		this.content = dropobject // Self Drop Object which was catched
 
-		this.amount = 0
-		this.max = 20
+		this.amount = 0 // Current amount of Drop Object in one cell
+		this.max = 20 // Max amount of object in one cell
 
+		// Position
 		this.x = x
 		this.y = y
 
+		// Size
 		this.width = width
 		this.height = height
 
@@ -193,7 +196,7 @@ class Cell{
 }
 
 class Button{
-	constructor(x,y,width,height,icon){
+	constructor(x,y,width,height,text,icon){
 		this.x = x
 		this.y = y
 
@@ -203,7 +206,11 @@ class Button{
 		this.icon = new Image()
 		if(icon!=null){this.icon.src=icon}
 
+		this.text = text==null ? "none":text // Text which drawn in button
+
 		this.isVisible = true 
+
+		this.isActive = false // Check click to activate
 	}
 	isActivated(){
 		if(mouse.isClicked){
@@ -221,8 +228,15 @@ class Button{
 			ctx.strokeRect(this.x-this.width/2, this.y-this.height/2, this.width, this.height) 
 		}
 	}
+	drawText(){
+		let size = ctx.measureText(this.text) // Text size in pixels
+		ctx.fillStyle = 'black'
+		ctx.fillText(this.text, this.x-size.width/2, this.y+2)
+	}
 	update(){
+		this.isActive = this.isActivated()
 		this.drawGizmos()
+		this.drawText()
 	}
 }
 

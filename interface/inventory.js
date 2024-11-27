@@ -37,6 +37,16 @@ class Inventory{
 		this.dynamiccells = new DynamicCells(window.innerWidth/2, window.innerHeight-50)
 		this.dynamiccells.lockDrag() // Lock Drag Operations
 		this.copy_dynamiccells = new DynamicCells(this.x-120, this.y-85)
+
+
+		// Buttons
+		this.buttons = {split: new Button(this.x+this.width/2-70, this.y+30, 100, 45, "Split"),
+						collect: new Button(this.x+this.width/2-180, this.y+30, 100, 45, "Collect"),
+						use: new Button(this.x+this.width/2-180, this.y+85, 100, 45, "Use"),
+						delete: new Button(this.x+this.width/2-70, this.y+85, 100, 45, "Delete")}
+
+		// Showup DropObject Descrption
+		this.dropObjectDescription = new Cell(null, this.x+this.width/2-125, this.y-this.height/2+53,60,60)
 	}
 	findEmptyCell(){
 		for(let c in this.cells){
@@ -77,7 +87,10 @@ class Inventory{
 
 		for(let c in this.cells){
 			this.cells[c].drawGizmos()
-		} 
+		}
+
+		// Show Drop Object Description
+		this.dropObjectDescription.drawGizmos() 
 	}
 	syncDynamicCells(){
 		if(this.isVisible && !this.dynamiccells.isLock){
@@ -94,16 +107,34 @@ class Inventory{
 		}
 		this.dynamiccells.isLock = this.isVisible
 	}
+	updateDropObjectDescription(){
+		if(activecell.self != null && activecell.self.content != null){
+			this.dropObjectDescription.content = activecell.self.content
+			this.dropObjectDescription.amount = activecell.self.amount
+		}else{
+			this.dropObjectDescription.content = null
+		}
+	}
 	update(){
+		// Update Dynamic Cells
 		this.dynamiccells.update()
 		
 		if(this.isVisible){
+			// Update Drop Object Description
+			this.updateDropObjectDescription()
+			// Update Cells
 			this.drawGizmos()
 			for(let c in this.cells){
 				this.cells[c].update()
 			}
 			this.copy_dynamiccells.update()
+
+			// Update Buttons
+			for(let btn in this.buttons){
+				this.buttons[btn].update()
+			}
 		}
+
 		this.syncDynamicCells()
 
 		activecell.update()

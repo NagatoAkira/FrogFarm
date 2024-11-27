@@ -14,7 +14,7 @@ var tongue = new Tongue()
 var tree01 = new Tree(150,150,50,80,50)
 var tree02 = new Tree(50,250,50,80,50)
 
-var buttons = {openInventory: new Button(window.innerWidth-80, window.innerHeight-55,100,50)}
+var buttons = {openInventory: new Button(window.innerWidth-80, window.innerHeight-55,100,50,"Inventory")}
 
 var inventory = new Inventory()
 

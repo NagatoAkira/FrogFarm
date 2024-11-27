@@ -9,6 +9,8 @@ class Tongue{
 
 		this.currentGameObject = null // Gameobject which nearby tongue
 		this.isRegister = true // Make Register Inner Game Actions
+
+		this.catchedDropObject = null // Drop Object which was catched by tongue
 	}
 	blockmove(){
 		let dist = getDistance(player.self.x, player.self.y, this.self.x, this.self.y)

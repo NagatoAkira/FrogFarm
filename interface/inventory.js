@@ -35,6 +35,7 @@ class Inventory{
 
 		this.initCells()
 		this.dynamiccells = new DynamicCells(window.innerWidth/2, window.innerHeight-50)
+		this.dynamiccells.lockDrag() // Lock Drag Operations
 		this.copy_dynamiccells = new DynamicCells(this.x-120, this.y-85)
 	}
 	findEmptyCell(){

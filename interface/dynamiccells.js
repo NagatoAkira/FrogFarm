@@ -9,6 +9,12 @@ class DynamicCells{ // Part of Inventory
 									 this.height))
 		}
 	}
+	lockDrag(){ // Lock drag because it is other type of cell (Out of Inventory)
+		console.log(this.cells)
+		for(let c in this.cells){
+			this.cells[c].drag.isLock = true
+		}
+	}
 	constructor(x,y){
 		this.cells = []
 		this.limit = 3 // limit max capacity

@@ -1,5 +1,7 @@
 class DropObject{
 	constructor(name,x,y,width,height,speed,image){
+		this.id = 10**16*Math.random()
+
 		this.name = name
 
 		this.x = x
@@ -34,16 +36,24 @@ class DropObject{
 	}
 	catch(){ // Catched by tongue
 		if(this.isVisible){
+		// Register Catching 	
+		if(tongue.catchedDropObject == null){
 		if(!this.isCatched && getDistance(tongue.self.x,tongue.self.y,this.x, this.y) < tongue.speed){
 			this.isCatched = true
+			tongue.catchedDropObject = this
 		}
+		}
+		// Move with tongue 
+		if(tongue.catchedDropObject != null && tongue.catchedDropObject.id == this.id){
 		if(this.isCatched){
-			if(getDistance(player.self.x, player.self.y,this.x, this.y) < tongue.speed){
+			if(getDistance(player.self.x, player.self.y, this.x, this.y) < tongue.speed){
 				this.isVisible = false
+				tongue.catchedDropObject = null
 				inventory.add(this)
 			}
 			this.x = tongue.self.x
 			this.y = tongue.self.y
+		}
 		}
 		}
 	}

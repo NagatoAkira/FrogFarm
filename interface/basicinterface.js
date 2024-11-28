@@ -208,7 +208,8 @@ class Button{
 
 		this.text = text==null ? "none":text // Text which drawn in button
 
-		this.isVisible = true 
+		this.isVisible = true
+		this.isClickable = true // Can we click on button 
 
 		this.isActive = false // Check click to activate
 	}
@@ -234,9 +235,17 @@ class Button{
 		ctx.fillText(this.text, this.x-size.width/2, this.y+2)
 	}
 	update(){
-		this.isActive = this.isActivated()
+		// Inner Functional
+		if(this.isClickable){
+			this.isActive = this.isActivated()
+		}
+		// Draw
+		if(!this.isClickable){
+			ctx.globalAlpha = 0.6
+		}
 		this.drawGizmos()
 		this.drawText()
+		ctx.globalAlpha = 1
 	}
 }
 

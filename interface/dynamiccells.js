@@ -10,7 +10,6 @@ class DynamicCells{ // Part of Inventory
 		}
 	}
 	lockDrag(){ // Lock drag because it is other type of cell (Out of Inventory)
-		console.log(this.cells)
 		for(let c in this.cells){
 			this.cells[c].drag.isLock = true
 		}

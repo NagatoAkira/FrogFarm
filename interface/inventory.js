@@ -38,12 +38,9 @@ class Inventory{
 		this.dynamiccells.lockDrag() // Lock Drag Operations
 		this.copy_dynamiccells = new DynamicCells(this.x-120, this.y-85)
 
-
-		// Buttons
-		this.buttons = {split: new Button(this.x+this.width/2-70, this.y+30, 100, 45, "Split"),
-						collect: new Button(this.x+this.width/2-180, this.y+30, 100, 45, "Collect"),
-						use: new Button(this.x+this.width/2-180, this.y+85, 100, 45, "Use"),
-						delete: new Button(this.x+this.width/2-70, this.y+85, 100, 45, "Delete")}
+		// Add operations buttons for Inventory
+		this.buttons = new InventoryButtons(this.x,this.y,this.width,this.height,
+											this.copy_dynamiccells.cells,this.cells) // input copy of Dynamic Cells
 
 		// Showup DropObject Descrption
 		this.dropObjectDescription = new Cell(null, this.x+this.width/2-125, this.y-this.height/2+53,60,60)
@@ -129,10 +126,7 @@ class Inventory{
 			}
 			this.copy_dynamiccells.update()
 
-			// Update Buttons
-			for(let btn in this.buttons){
-				this.buttons[btn].update()
-			}
+			this.buttons.update()
 		}
 
 		this.syncDynamicCells()
@@ -142,5 +136,133 @@ class Inventory{
 		if(buttons.openInventory.isActivated()){
 			this.isVisible = !this.isVisible
 		} 
+	}
+}
+
+class InventoryButtons{// It is addition to Inventory to add operation buttons
+	constructor(x,y,width,height,dynamiccells, staticcells){ // static cells are all other cells in inventory and future structures
+		// Static cells equal to usual cells in Inventory
+		// Cells of Inventory (dynamic cells, static cells)
+
+		this.x = x
+		this.y = y
+
+		this.width = width
+		this.height = height
+
+		this.cells = []
+		for(let c in dynamiccells){
+			this.cells.push(dynamiccells[c])
+		}
+		for(let c in staticcells){
+			this.cells.push(staticcells[c])
+		}
+		
+
+		// Buttons
+		this.buttons = {split: new Button(this.x+this.width/2-70, this.y+30, 100, 45, "Split"),
+						collect: new Button(this.x+this.width/2-180, this.y+30, 100, 45, "Collect"),
+						use: new Button(this.x+this.width/2-180, this.y+85, 100, 45, "Use"),
+						delete: new Button(this.x+this.width/2-70, this.y+85, 100, 45, "Delete")}
+
+	}
+	findEmptyCell(){
+		for(let c in this.cells){
+			if(this.cells[c].content == null){
+				return this.cells[c]
+			}
+		}
+	}
+	findCell(name,id=-1){
+		for(let c in this.cells){
+			if(this.cells[c].content != null){
+			if(this.cells[c].content.name == name){
+				if(this.cells[c].id == id){continue}
+				return this.cells[c]
+			}
+			}
+		}
+	}
+	split(){ // Split object between two cells equally
+		if(this.buttons.split.isActive){
+		if(activecell.self != null){
+			let amount = activecell.self.amount // Amount of Active Cell
+			if(amount < 2){return}
+			let cell = this.findEmptyCell()
+			if(cell==null){cell = this.findCell(activecell.self.content.name,activecell.self.id)}
+			if(cell==null){return}
+
+			amount = amount%2==0? amount/2 : Math.floor(amount/2)
+			let c1,c2
+			c1 = activecell.self.amount - amount
+			c2 = amount
+			
+			if(c2+cell.amount > cell.max){
+				cell.amount += cell.max - cell.amount
+				activecell.self.amount -= cell.max - cell.amount
+				return
+			}
+
+			cell.content = activecell.self.content
+			cell.amount = c2
+			activecell.self.amount = c1
+		}
+		}
+	}
+	collect(){
+		if(this.buttons.collect.isActive){
+		if(activecell.self != null){
+			let active = activecell.self
+			
+			for(let c in this.cells){
+				if(this.cells[c].content == null || this.cells[c].id==active.id){continue}
+				if(active.amount >= active.max){
+					return
+				}
+				if(this.cells[c].content.name == active.content.name){
+					if(this.cells[c].amount+active.amount <= active.max){
+						active.amount += this.cells[c].amount
+						this.cells[c].content = null
+						this.cells[c].amount = 0
+					}else{
+						active.amount += active.max - active.amount
+						this.cells[c].amount -= active.max - active.amount
+					}
+				}
+			}
+		}
+		}
+	}
+	delete(){
+		if(this.buttons.delete.isActive){
+		if(activecell.self != null){
+			activecell.self.content = null
+			activecell.self.amount = 0
+		}
+		}
+	}
+	use(){
+		return
+	}
+	setClickable(){
+		this.buttons.use.isClickable = false
+		if(activecell.self!=null){
+			if(activecell.self.content != null){
+				this.buttons.use.isClickable = activecell.self.content.isUseable
+			}
+		}
+	}
+	update(){
+		// Update Buttons
+		for(let btn in this.buttons){
+			this.buttons[btn].update()
+		}
+		if(mouse.isClicked){
+			this.split()
+			this.collect()
+			this.delete()
+			this.use()
+		}
+		this.setClickable()
 	}
 }

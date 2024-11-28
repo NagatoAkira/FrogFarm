@@ -19,6 +19,8 @@ class DropObject{
 		this.isCatched = false // Catched by Tongue
 		this.isVisible = false
 
+		this.isUseable= false // If this object can be used there must be true
+
 		scene.dropobjects.push(this)
 		camera.dropobjects.push(this)
 	}

@@ -28,6 +28,9 @@ class GameObject{
 			this.animations[frm].img.src = param.path // We put image file into animations for optimization 
 		}
 
+		// Deformate image to imitate damage (default must be equal to 1)
+		this.imageDeformation = {width:1, height:1} 
+
 		this.flip = false
 
 		this.isVisible = true
@@ -74,6 +77,11 @@ class GameObject{
 	draw(name,w,h){
 		if(!this.isVisible){return}
 		try{
+			let img = this.images[name]
+			if(w==null || h==null){
+				w = img.img.width
+				h = img.img.height
+			}
 			ctx.save()
 			ctx.translate(this.x,0)
 			if(this.flip){
@@ -81,12 +89,9 @@ class GameObject{
 			}else{
 				ctx.scale(1, 1);
 			}
-			let img = this.images[name]
-			if(w==null || h==null){
-				w = img.img.width
-				h = img.img.height
-			}
-			ctx.drawImage(img.img,-w/2+img.x,this.y-h/2+img.y,w,h)
+			
+			ctx.drawImage(img.img,-w/2+img.x+w*(1-this.imageDeformation.width)/2,this.y-h/2+img.y+h*(1-this.imageDeformation.height),
+						  w*this.imageDeformation.width,h*this.imageDeformation.height)
 			ctx.restore()
 		}catch{
 		console.log("Something wrong in 'draw' gameobject method")
@@ -109,7 +114,9 @@ class GameObject{
 				w = img.width
 				h = img.height
 			}
-			ctx.drawImage(img,anim.w*parseInt(anim.curr), 0, anim.w, anim.h, -w/2+anim.x,this.y-h/2+anim.y, w, h)
+			ctx.drawImage(img,anim.w*parseInt(anim.curr), 0, anim.w, anim.h, 
+						  -w/2+anim.x+w*(1-this.imageDeformation.width)/2,this.y-h/2+anim.y+h*(1-this.imageDeformation.height), 
+						  w*this.imageDeformation.width, h*this.imageDeformation.height)
 			ctx.restore()
 
 			if(invert){

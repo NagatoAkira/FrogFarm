@@ -42,7 +42,7 @@ function main(){
 	healthbar.update()
 	energybar.update()
 
-	
+
 	scene.update()
 	
 	mouse.isClicked = false // To register click of mouse
@@ -53,5 +53,4 @@ setInterval(()=>{
 	scene.subprocess()
 	camera.subprocess()
 },500)
-
 main()

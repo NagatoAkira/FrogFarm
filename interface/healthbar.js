@@ -1,18 +1,19 @@
 class HealthBar{
 	initHearts(){
 		let gap = 5
-		for(let i=0; i<this.amount; i++){
+		for(let i=0; i<this.max; i++){
 			this.addHeart((i%5)*(gap+this.params.heart.width),Math.floor(i/5)*(this.params.heart.height))
 		}
 	}
-	constructor(x,y,amount){
+	constructor(x,y,health){
 		this.x = x
 		this.y = y
 
-		this.amount = amount
+		this.health = health
+		this.max = health
 
 		this.hearts = []
-		this.highlightID = amount // Id of Heart which must be highlighted
+		
 		this.isGotDamage = true // It is true to register first highlighted heart
 
 		this.params = {heart:{width:35, height:35}}
@@ -24,18 +25,22 @@ class HealthBar{
 	registerHighlighted(){
 		if(this.isGotDamage){
 			let product = 1.2
-			if(this.hearts[this.highlightID]!=null){
-				this.hearts[this.highlightID].width/=product
-				this.hearts[this.highlightID].height/=product
-				this.hearts[this.highlightID].isFull = false
+			if(this.hearts[this.health]!=null){
+				this.hearts[this.health].width/=product
+				this.hearts[this.health].height/=product
+				this.hearts[this.health].isFull = false
 			}
 
+			if(this.health > 0){
 			this.isGotDamage = false
-			this.highlightID--
+			this.health--
+			}else{
+			console.log("Dead") // Test
+			}
 
-			if(this.hearts[this.highlightID]!=null){
-			this.hearts[this.highlightID].width *= product
-			this.hearts[this.highlightID].height *= product
+			if(this.hearts[this.health]!=null){
+			this.hearts[this.health].width *= product
+			this.hearts[this.health].height *= product
 			}
 		}
 	}

@@ -17,7 +17,8 @@ var tree02 = new Tree(50,250,50,80,50)
 var buttons = {openInventory: new Button(window.innerWidth-80, window.innerHeight-55,100,50,"Inventory")}
 
 var inventory = new Inventory()
-var healthbar = new HealthBar(150,150,5)
+var healthbar = new HealthBar(30,30,5)
+var energybar = new EnergyBar(20,70,100)
 
 var updategameobjects = [player,tongue,tree01,tree02] // It needs to sort all gameobjects for overlapping
 
@@ -39,7 +40,9 @@ function main(){
 
 	inventory.update()
 	healthbar.update()
+	energybar.update()
 
+	
 	scene.update()
 	
 	mouse.isClicked = false // To register click of mouse

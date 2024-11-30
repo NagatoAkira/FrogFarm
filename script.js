@@ -42,7 +42,6 @@ function main(){
 	healthbar.update()
 	energybar.update()
 
-
 	scene.update()
 	
 	mouse.isClicked = false // To register click of mouse

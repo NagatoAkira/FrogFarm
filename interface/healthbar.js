@@ -13,12 +13,10 @@ class HealthBar{
 		
 		this.hearts = []
 		this.max = 0 // Add numbers later
-		
-		this.isGotDamage = true // It is true to register first init damage
-		this.isGotHeal = false
 
 		this.params = {heart:{width:35, height:35}}
 		this.initHearts()
+		this.getDamage()
 	}
 	addHeart(x,y){
 		this.hearts.push(new Heart(this.x+x, this.y+y, this.params.heart.width, this.params.heart.height))
@@ -30,46 +28,40 @@ class HealthBar{
 		this.max--
 	}
 	getDamage(){
-		if(this.isGotDamage){
-			this.isGotDamage = false
-			let product = 1.2
-			if(this.health > 0){
-			if(this.hearts[this.health]!=null){
-				this.hearts[this.health].width/=product
-				this.hearts[this.health].height/=product
-				this.hearts[this.health].isFull = false
-			}
+		let product = 1.2
+		if(this.health > -1){
+		if(this.hearts[this.health]!=null){
+			this.hearts[this.health].width/=product
+			this.hearts[this.health].height/=product
+			this.hearts[this.health].isFull = false
+		}
 
-			this.health--
+		this.health--
 
-			if(this.hearts[this.health]!=null){
-				this.hearts[this.health].width *= product
-				this.hearts[this.health].height *= product
-			}
-			}
-			else{
-			console.log("Dead") // Test
-			}
+		if(this.hearts[this.health]!=null){
+			this.hearts[this.health].width *= product
+			this.hearts[this.health].height *= product
+		}
+		}
+		else{
+			console.log("Dead", this.health) // Test
 		}
 	}
 	getHeal(){
-		if(this.isGotHeal){
-			this.isGotHeal = false
-			let product = 1.2
-			if(this.health < this.max-1){
-			if(this.hearts[this.health]!=null){
-				this.hearts[this.health].width/=product
-				this.hearts[this.health].height/=product
-			}
+		let product = 1.2
+		if(this.health < this.max-1){
+		if(this.hearts[this.health]!=null){
+			this.hearts[this.health].width/=product
+			this.hearts[this.health].height/=product
+		}
 			
-			this.health++
+		this.health++
 			
-			if(this.hearts[this.health]!=null){
-				this.hearts[this.health].width *= product
-				this.hearts[this.health].height *= product
-				this.hearts[this.health].isFull = true
-			}
-			}
+		if(this.hearts[this.health]!=null){
+			this.hearts[this.health].width *= product
+			this.hearts[this.health].height *= product
+			this.hearts[this.health].isFull = true
+		}
 		}
 	}
 	draw(){
@@ -79,8 +71,6 @@ class HealthBar{
 		this.hearts[this.highlight]
 	}
 	update(){
-		this.getDamage()
-		this.getHeal()
 		this.draw()
 	}
 }

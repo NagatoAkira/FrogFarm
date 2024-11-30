@@ -1,7 +1,7 @@
 class ActiveCell{
 	constructor(){
-		this.self = null // Start activated cell (keydown)
-		this.prev = null // End activated cell (keyup) 
+		this.self = null // Start activated cell (press)
+		this.prev = null // End activated cell (click) 
 		 
 		this.drag = {}
 		this.drag.timerbeforeShowPressedObject = new FrameTimer(10) // Timer to draw kept object
@@ -211,15 +211,27 @@ class Button{
 		this.isVisible = true
 		this.isClickable = true // Can we click on button 
 
-		this.isActive = false // Check click to activate
+		this.isActive = {by:{press:false, click:false}} // Check click to activate
+		this.isOverlap = false
 	}
-	isActivated(){
-		if(mouse.isClicked){
+	isActivated(by="click"){
+		let check
+		if(by=="click"){check = mouse.isClicked}
+		if(by=="press"){check = mouse.isPressed}
+		if(check){
 			if(mouse.x > this.x-this.width/2 && mouse.x < this.x+this.width/2){
 			if(mouse.y > this.y-this.height/2 && mouse.y < this.y+this.height/2){
 				return true
 			}
 			}
+		}	
+		return false
+	}
+	isOverlapped(){ // If mouse overlap button
+		if(mouse.x > this.x-this.width/2 && mouse.x < this.x+this.width/2){
+		if(mouse.y > this.y-this.height/2 && mouse.y < this.y+this.height/2){
+			return true
+		}
 		}
 		return false
 	}
@@ -234,17 +246,27 @@ class Button{
 		ctx.fillStyle = 'black'
 		ctx.fillText(this.text, this.x-size.width/2, this.y+2)
 	}
+	drawOverlap(state=this.isActive, color = 'black'){ // Draw Light if mouse overlap button
+		if(state){
+			ctx.globalAlpha = 0.3
+			ctx.fillStyle = color
+			ctx.fillRect(this.x-this.width/2, this.y-this.height/2,this.width,this.height)
+			ctx.globalAlpha = 1
+		}
+	}
 	update(){
 		// Inner Functional
-		if(this.isClickable){
-			this.isActive = this.isActivated()
-		}
+		this.isActive.by.click = this.isActivated('click')
+		this.isActive.by.press = this.isActivated('press')
+		this.isOverlap = this.isOverlapped()
 		// Draw
 		if(!this.isClickable){
 			ctx.globalAlpha = 0.6
 		}
 		this.drawGizmos()
 		this.drawText()
+		this.drawOverlap(this.isActive.by.press, 'black')
+		this.drawOverlap(this.isOverlap, 'white')
 		ctx.globalAlpha = 1
 	}
 }

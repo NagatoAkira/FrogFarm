@@ -37,9 +37,9 @@ class EnergyBar{
 		this.icon.moveTo(this.x+this.energy*this.step, this.y)
 	}
 	exchangeHeartToFullBar(){
-		if(this.energy <= 0){
+		if(this.energy < 0){
 			this.energy = this.max
-			healthbar.isGotDamage = true
+			healthbar.getDamage()
 		}
 	}
 	update(){

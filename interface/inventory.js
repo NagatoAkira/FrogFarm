@@ -184,7 +184,7 @@ class InventoryButtons{// It is addition to Inventory to add operation buttons
 		}
 	}
 	split(){ // Split object between two cells equally
-		if(this.buttons.split.isActive){
+		if(this.buttons.split.isActive.by.click){
 		if(activecell.self != null){
 			let amount = activecell.self.amount // Amount of Active Cell
 			if(amount < 2){return}
@@ -210,7 +210,7 @@ class InventoryButtons{// It is addition to Inventory to add operation buttons
 		}
 	}
 	collect(){
-		if(this.buttons.collect.isActive){
+		if(this.buttons.collect.isActive.by.click){
 		if(activecell.self != null){
 			let active = activecell.self
 			
@@ -234,7 +234,7 @@ class InventoryButtons{// It is addition to Inventory to add operation buttons
 		}
 	}
 	delete(){
-		if(this.buttons.delete.isActive){
+		if(this.buttons.delete.isActive.by.click){
 		if(activecell.self != null){
 			activecell.self.content = null
 			activecell.self.amount = 0

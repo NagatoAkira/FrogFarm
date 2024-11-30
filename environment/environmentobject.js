@@ -21,7 +21,6 @@ class BreakableObject{
 		max = this.animations.damageTimer.max
 
 		if(this.animations.isGetDamage){
-			
 			if(max-curr != 0){
 				if(max/2 > curr){
 					this.self.imageDeformation.height = 1-0.3/(max-curr)

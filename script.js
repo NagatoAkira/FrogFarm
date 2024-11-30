@@ -17,6 +17,7 @@ var tree02 = new Tree(50,250,50,80,50)
 var buttons = {openInventory: new Button(window.innerWidth-80, window.innerHeight-55,100,50,"Inventory")}
 
 var inventory = new Inventory()
+var healthbar = new HealthBar(150,150,5)
 
 var updategameobjects = [player,tongue,tree01,tree02] // It needs to sort all gameobjects for overlapping
 
@@ -37,6 +38,7 @@ function main(){
 	for(let btn in buttons){buttons[btn].update()}
 
 	inventory.update()
+	healthbar.update()
 
 	scene.update()
 	

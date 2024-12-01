@@ -30,6 +30,7 @@ class DynamicCells{ // Part of Inventory
 		this.initCells()
 
 		this.isLock = false // Lock Game Actions for its
+		this.isBackground = false // Switch to show up background
 	}
 	findEmptyCell(){
 		for(let c in this.cells){
@@ -51,8 +52,18 @@ class DynamicCells{ // Part of Inventory
 		for(let c in this.cells){
 			this.cells[c].drawGizmos()
 		}
+	}
+	drawBackground(){
+		if(this.isBackground){
+			let gap = 5
+			let width = this.width*this.cells.length+gap*(this.cells.length-1)+gap*3
+			let height = this.height+gap*2
+			ctx.fillStyle = "rgba(0,0,0,0.12)"
+			ctx.fillRect(this.x-width/2, this.y-height/2, width, height)
+		}
 	}	
 	update(){
+		this.drawBackground()
 		this.drawGizmos()
 		if(!this.isLock){
 			for(let c in this.cells){this.cells[c].update()}

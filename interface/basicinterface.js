@@ -138,6 +138,7 @@ class Cell{
 		this.height = height
 
 		this.isActive = {by:{press:false, click:true}} // Register operations: press and click
+		this.isOverlap = false
 
 		// Drag Operations
 		this.drag = {}
@@ -154,6 +155,14 @@ class Cell{
 			}
 			}
 		}	
+		return false
+	}
+	isOverlapped(){ // If mouse overlap button
+		if(mouse.x > this.x-this.width/2 && mouse.x < this.x+this.width/2){
+		if(mouse.y > this.y-this.height/2 && mouse.y < this.y+this.height/2){
+			return true
+		}
+		}
 		return false
 	}
 	activate(){
@@ -186,10 +195,21 @@ class Cell{
 			ctx.fillText(`${this.amount}`, this.x+this.width/2-11, this.y+this.height/2-5)	
 		}
 	}
+	drawOverlap(state=this.isActive, color = 'black'){ // Draw Light if mouse overlap button
+		if(state){
+			ctx.globalAlpha = 0.3
+			ctx.fillStyle = color
+			ctx.fillRect(this.x-this.width/2, this.y-this.height/2,this.width,this.height)
+			ctx.globalAlpha = 1
+		}
+	}
 	update(){
 		// To define bool variables in this.isActive
 		this.isActive.by.click = this.isActivated("click")
-		this.isActive.by.press = this.isActivated("press") 
+		this.isActive.by.press = this.isActivated("press")
+		this.isOverlap = this.isOverlapped() 
+
+		this.drawOverlap(this.isOverlap, 'white') // If mouse overlap cell draw overlap
 
 		this.activate()
 	}

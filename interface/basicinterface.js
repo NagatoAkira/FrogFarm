@@ -203,12 +203,21 @@ class Cell{
 			ctx.globalAlpha = 1
 		}
 	}
+	drawDropObject(){
+		if(this.content != null){
+			if(this.content.Image != null && this.content.Image.src != null){
+				ctx.drawImage(this.content.Image, this.x-this.width/2, this.y-this.height/2, this.width, this.height)
+			}
+		}
+	}
 	update(){
 		// To define bool variables in this.isActive
 		this.isActive.by.click = this.isActivated("click")
 		this.isActive.by.press = this.isActivated("press")
 		this.isOverlap = this.isOverlapped() 
 
+		this.drawDropObject()
+		this.drawGizmos()
 		this.drawOverlap(this.isOverlap, 'white') // If mouse overlap cell draw overlap
 
 		this.activate()
@@ -266,6 +275,19 @@ class Button{
 		ctx.fillStyle = 'black'
 		ctx.fillText(this.text, this.x-size.width/2, this.y+2)
 	}
+	drawIcon(){
+		let w,h
+		let size01 = this.width>this.height ? this.height : this.width
+		let size02 = this.icon.width>this.icon.height ? this.icon.width : this.icon.height
+		if(size02 == this.icon.width){
+			w = size01
+			h = this.icon.height/size02*size01
+		}else{
+			w = this.icon.width/size02*size01
+			h = size01
+		}
+		ctx.drawImage(this.icon, this.x-w/2, this.y-h/2, w, h)
+	}
 	drawOverlap(state=this.isActive, color = 'black'){ // Draw Light if mouse overlap button
 		if(state){
 			ctx.globalAlpha = 0.3
@@ -284,7 +306,11 @@ class Button{
 			ctx.globalAlpha = 0.6
 		}
 		this.drawGizmos()
-		this.drawText()
+		if(this.icon.src==''){
+			this.drawText()
+		}else{
+			this.drawIcon()
+		}
 		this.drawOverlap(this.isActive.by.press, 'black')
 		this.drawOverlap(this.isOverlap, 'white')
 		ctx.globalAlpha = 1

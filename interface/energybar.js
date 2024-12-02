@@ -42,8 +42,32 @@ class EnergyBar{
 			healthbar.getDamage()
 		}
 	}
+	exchangeEnergyToOneHeart(){
+		if(healthbar.health+1 < healthbar.max){
+			if(this.energy > this.max){
+				this.energy = this.energy-this.max
+				healthbar.getHeal()
+			}
+		}
+	}
+	keepMax(){
+		if(this.energy > this.max){
+			this.energy = this.max
+		}
+	}
+	process(){
+		if(healthbar.health > -1){
+			this.energy-=0.05
+		}else{
+			this.energy = 0
+		}
+	}
 	update(){
 		this.exchangeHeartToFullBar()
+		this.exchangeEnergyToOneHeart()
+		this.keepMax()
+
+		//this.process()
 
 		this.iconPositionUpdate()
 		this.draw()

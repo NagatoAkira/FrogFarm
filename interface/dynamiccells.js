@@ -53,6 +53,11 @@ class DynamicCells{ // Part of Inventory
 			this.cells[c].drawGizmos()
 		}
 	}
+	drawItems(){
+		for(let c in this.cells){
+			this.cells[c].drawDropObject()
+		}
+	}
 	drawBackground(){
 		if(this.isBackground){
 			let gap = 5
@@ -64,9 +69,11 @@ class DynamicCells{ // Part of Inventory
 	}	
 	update(){
 		this.drawBackground()
-		this.drawGizmos()
 		if(!this.isLock){
 			for(let c in this.cells){this.cells[c].update()}
+		}else{
+			this.drawGizmos()
+			this.drawItems()
 		}
 	}
 }

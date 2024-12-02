@@ -83,10 +83,6 @@ class Inventory{
 		ctx.fillStyle = "rgb(220,220,220)"
 		ctx.fillRect(this.x-this.width/2, this.y-this.height/2, this.width, this.height)
 
-		for(let c in this.cells){
-			this.cells[c].drawGizmos()
-		}
-
 		// Show Drop Object Description
 		this.dropObjectDescription.drawGizmos() 
 	}
@@ -109,19 +105,27 @@ class Inventory{
 		if(activecell.self != null && activecell.self.content != null){
 			this.dropObjectDescription.content = activecell.self.content
 			this.dropObjectDescription.amount = activecell.self.amount
+
+			let x,y
+			x = this.dropObjectDescription.x
+			y = this.dropObjectDescription.y
+
+			let len = ctx.measureText(activecell.self.content.name).width
+			ctx.fillText(activecell.self.content.name, x-len/2, y+this.dropObjectDescription.height-5)
 		}else{
 			this.dropObjectDescription.content = null
 		}
+		this.dropObjectDescription.drawDropObject() 
 	}
 	update(){
 		// Update Dynamic Cells
 		this.dynamiccells.update()
 		
 		if(this.isVisible){
-			// Update Drop Object Description
-			this.updateDropObjectDescription()
 			// Update Cells
 			this.drawGizmos()
+			// Update Drop Object Description
+			this.updateDropObjectDescription()
 			for(let c in this.cells){
 				this.cells[c].update()
 			}
@@ -243,9 +247,21 @@ class InventoryButtons{// It is addition to Inventory to add operation buttons
 		}
 	}
 	use(){
-		return
+		if(this.buttons.use.isActive.by.click){
+		if(activecell.self != null){
+			if(activecell.self.content != null && activecell.self.content.tag == "food"){
+				energybar.energy+=activecell.self.content.energy
+				activecell.self.amount--
+				if(activecell.self.amount <= 0){
+					activecell.self.content = null
+					activecell.self.amount = 0
+				}
+			}
+		}
+		}
 	}
 	setClickable(){
+		// Now only for 'use' button
 		this.buttons.use.isClickable = false
 		if(activecell.self!=null){
 			if(activecell.self.content != null){

@@ -11,16 +11,17 @@ var camera = new Camera()
 // Every object which type of "GameObject" must contain basis in variable "self" 
 var player = new Player()
 var tongue = new Tongue()
-var tree01 = new Tree(150,150,50,80,50)
-var tree02 = new Tree(50,250,50,80,50)
+var tree01 = new Tree(150,150)
+var tree02 = new Tree(50,250)
+var berrybush01 = new BerryBush(250,150)
 
-var buttons = {openInventory: new Button(window.innerWidth-80, window.innerHeight-55,100,50,"Inventory")}
+var buttons = {openInventory: new Button(window.innerWidth-60, window.innerHeight-60,80,80,"Inventory",'sprites/animations/head.png')}
 
 var inventory = new Inventory()
 var healthbar = new HealthBar(30,30,5)
 var energybar = new EnergyBar(20,70,100)
 
-var updategameobjects = [player,tongue,tree01,tree02] // It needs to sort all gameobjects for overlapping
+var updategameobjects = [player,tongue,tree01,tree02,berrybush01] // It needs to sort all gameobjects for overlapping
 
 const fps = 60
 function main(){

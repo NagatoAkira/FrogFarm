@@ -43,9 +43,12 @@ function main(){
 	healthbar.update()
 	energybar.update()
 
+	scroll.update()
+
 	scene.update()
 	
 	mouse.isClicked = false // To register click of mouse
+	mouse.scroll = null // If player doesn't scroll null it
 	defineMapDirection() // Define Direction for Player
 }
 setInterval(()=>{

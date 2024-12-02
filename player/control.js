@@ -96,3 +96,6 @@ onmouseup = function(event){
 mouse.isPressed = false
 mouse.isClicked = true	
 }
+onwheel = function(event){
+mouse.scroll = event.deltaY > 0 ? -1 : 1	
+}

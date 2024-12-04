@@ -5,7 +5,7 @@ class ScrollItem{
 	}
 	drawGizmos(x,y){
 		ctx.strokeStyle = "blue"
-		ctx.strokeRect(x-this.width/2,y-this.height/2,this.width, this.height)
+		ctx.strokeRect(x-this.width/2,y-this.height/2,this.width,this.height)
 	}
 }
 class Scroll{
@@ -20,9 +20,10 @@ class Scroll{
 		this.width = 0
 		this.height = 0
 
-		this.speed = 10 // scroll speed
+		this.speed = 20 // scroll speed (by mouse)
 
 		this.gap = 15 // gap between items
+		this.y -= this.gap // we will return this distance after adding items
 
 		this.items = [] // items of scroll
 
@@ -58,26 +59,32 @@ class Scroll{
 		}
 		// Move by mouse drag
 		if(mouse.isPressed){ // If mouse pressed
+			let dir
 			if(this.type == "Vertical"){
-				let dir
 				dir = this.prev.mouse.y-mouse.y
 				this.y += dir/2
-				this.drag.aclr.max = Math.abs(dir)/2
-				this.drag.dir = dir
-				this.drag.aclr.recharge()
 			}
+			if(this.type == "Horizontal"){
+				dir = this.prev.mouse.x-mouse.x
+				this.x += dir/2
+			}
+			this.drag.aclr.max = Math.abs(dir)/2
+			this.drag.dir = dir
+			this.drag.aclr.recharge()
 		}else{ // If mouse is free
+			if(this.drag.aclr.max != null){
+			this.drag.aclr.activate()
 			if(this.type == "Vertical"){
-				if(this.drag.aclr.max != null){
-					this.drag.aclr.activate()
-					this.y += this.drag.dir*parseInt(this.drag.aclr.max-this.drag.aclr.frames)/100
-				}
+				this.y += this.drag.dir*parseInt(this.drag.aclr.max-this.drag.aclr.frames)/100
+			}
+			if(this.type == "Horizontal"){
+				this.x += this.drag.dir*parseInt(this.drag.aclr.max-this.drag.aclr.frames)/100
+			}
 			}
 		}
-		// Stop Drga Acceleration
+		// Stop Drag Acceleration
 		if(this.drag.aclr.max != null){
 		if(this.drag.aclr.frames == this.drag.aclr.max){
-			//console.log(this.drag.aclr.frames, this.drag.aclr.max)
 			this.drag.dir = 0
 			this.drag.aclr.recharge()
 			this.drag.aclr.max = null
@@ -86,11 +93,12 @@ class Scroll{
 	}
 	blockmove(){
 		if(this.type == "Vertical"){
-		if(this.startPos.y > this.y){
-			this.y = this.startPos.y
+		if(this.startPos.y > this.y+this.height){
+			this.y = this.startPos.y-this.height
 		}
-		if(this.endPos.y < this.y+this.height/2){
-			this.y = this.endPos.y-this.height/2
+		
+		if(this.endPos.y < this.y+this.gap){
+			this.y = this.endPos.y-this.gap
 		}
 		}
 
@@ -101,13 +109,15 @@ class Scroll{
 		if(this.endPos.x < this.x+this.width/2){
 			this.x = this.endPos.x-this.width/2
 		}
-		}	
+		}
 	}
 	draw(){
 		if(this.type == "Vertical"){
+			let height = 0
 			for(let i in this.items){
 				let item = this.items[i]
-				this.items[i].drawGizmos(this.x,this.y+i*(item.height+this.gap))
+				height += item.height+this.gap
+				this.items[i].drawGizmos(this.x,this.y+height-item.height/2)
 			}
 		}
 		if(this.type == "Horizontal"){
@@ -127,6 +137,9 @@ class Scroll{
 	}
 }
 var scroll = new Scroll(150,150) // Test
+
+for(let i=0; i<20; i++){
 scroll.addItem(150,50)
-scroll.addItem(150,50)
-console.log(scroll.width, scroll.height)
+}
+
+//console.log(scroll.width, scroll.height)

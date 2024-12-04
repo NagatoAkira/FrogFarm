@@ -3,7 +3,8 @@ class BreakableObject{
 		this.self = new GameObject(x,y,w,h,{self:{path:image,x:0,y:0}})
 		this.self.tag = "environmentobject"
 
-		this.self.hp = hp //Health Points
+		this.self.hp = hp //Current Health Points
+		this.self.maxhp = hp //Maximum Health Points
 
 		this.animations = {}
 		this.animations.damageTimer = new FrameTimer(20)
@@ -49,6 +50,18 @@ class BreakableObject{
 			this.self.imageDeformation.width = 1
 		}
 	}
+	drawHealth(){
+		let height = 10 // Height of this object healthbar
+		let gap = 10 // Additional distance to draw healthbar
+		if(tongue.currentGameObject != null && tongue.currentGameObject.id == this.self.id){
+		if(this.self.hp > 0){
+		ctx.fillStyle = "rgba(0,0,0,0.5)"
+		ctx.fillRect(this.self.x-this.self.width/2, this.self.y+this.self.height/2+gap, this.self.width, height)
+		ctx.fillStyle = "#EC6C6C"
+		ctx.fillRect(this.self.x-this.self.width/2, this.self.y+this.self.height/2+gap, this.self.width*(this.self.hp/this.self.maxhp), height)
+		}
+		}
+	}
 	update(){
 		this.destroyitself()
 		this.animateGetDamage()
@@ -71,10 +84,9 @@ class Tree{
 		this.self.draw("self",150,150)
 	}
 	update(){
-		this.prime.destroyitself()
-
 		this.prime.update()
 		this.draw()
+		this.prime.drawHealth()
 	}
 }
 
@@ -91,8 +103,8 @@ class BerryBush{
 		this.self = this.prime.self
 		this.self.circle.radius *= 1
 
-		this.drop = [new DropObject('berrybush',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 4: -4,"sprites/nature/berry_bush.svg"),
-					 new DropObject('berrybush',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 4: -4,"sprites/nature/berry_bush.svg")]
+		this.drop = [new DropObject('berrybush',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 3: -3,"sprites/nature/berry_bush.svg"),
+					 new DropObject('berrybush',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 3: -3,"sprites/nature/berry_bush.svg")]
 		this.tagDrop()
 
 		this.prime.drop = this.drop
@@ -102,9 +114,8 @@ class BerryBush{
 		this.self.draw("self",100,100)
 	}
 	update(){
-		this.prime.destroyitself()
-
 		this.prime.update()
 		this.draw()
+		this.prime.drawHealth()
 	}
 }

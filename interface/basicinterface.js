@@ -18,10 +18,18 @@ class ActiveCell{
 		if(this.self!=null && !this.self.drag.isLock){
 		if(this.drag.isPressed){
 			if(this.self.content != null){
-					let gap = 15
-					ctx.strokeStyle = "red"
-					ctx.strokeRect(mouse.x-this.self.width/2+gap, mouse.y-this.self.height/2+gap, 
-								   this.self.width-gap*2, this.self.height-gap*2)
+				let gap
+
+				if(this.self.content.Image.src != ''){
+					gap = 5
+					ctx.drawImage(this.self.content.Image, mouse.x-this.self.width/2+gap, mouse.y-this.self.height/2+gap, 
+							   	  this.self.width-gap*2, this.self.height-gap*2)
+				}
+
+				gap = 15
+				ctx.strokeStyle = "red"
+				ctx.strokeRect(mouse.x-this.self.width/2+gap, mouse.y-this.self.height/2+gap, 
+							   this.self.width-gap*2, this.self.height-gap*2)
 			}
 		}
 		}
@@ -316,4 +324,3 @@ class Button{
 		ctx.globalAlpha = 1
 	}
 }
-

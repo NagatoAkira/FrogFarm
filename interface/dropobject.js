@@ -11,7 +11,7 @@ class DropObject{
 		this.height = height
 
 		this.Image = new Image()
-		this.Image.src = image
+		this.Image.src = image!=null ? image : ''
 
 		this.dropTimer = new FrameTimer(20)
 		this.speed = speed // speed of fall
@@ -32,8 +32,9 @@ class DropObject{
 		ctx.drawImage(this.Image, this.x-this.width/2, this.y-this.height/2, this.width, this.height)
 	}
 	animate(dir=1){ // Animate fall of object
-		this.x += (1-this.dropTimer.frames/20)**2 * dir * 0.5
-		this.y += (1-this.dropTimer.frames/20)**2 * Math.abs(dir) 
+		let test =  2
+		this.x += (1-this.dropTimer.frames/this.dropTimer.max)**2 * dir
+		this.y += (1-this.dropTimer.frames/this.dropTimer.max) * Math.abs(dir)
 		this.dropTimer.activate()
 	}
 	catch(){ // Catched by tongue

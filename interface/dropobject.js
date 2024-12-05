@@ -32,13 +32,13 @@ class DropObject{
 		ctx.drawImage(this.Image, this.x-this.width/2, this.y-this.height/2, this.width, this.height)
 	}
 	animate(dir=1){ // Animate fall of object
-		if(this.dropTimer.frames == this.dropTimer.max-1){
-			return
-		}
+		if(this.dropTimer.frames == this.dropTimer.max-1){return}
 
 		let product = (this.dropTimer.frames/this.dropTimer.max)/((this.dropTimer.max+1)/2)  
 		this.x += product * Math.abs(dir)
 		this.y += (product*dir)**2 
+
+		
 		this.dropTimer.activate()
 	}
 	catch(){ // Catched by tongue

@@ -74,8 +74,8 @@ class Tree{
 		this.self = this.prime.self
 		this.self.circle.radius *= 1.5
 
-		this.drop = [new DropObject('wood',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 4: -4,"sprites/items/wood.svg"),
-					 new DropObject('wood',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 4: -4,"sprites/items/wood.svg")]
+		this.drop = [new DropObject('wood',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 35: -35,"sprites/items/wood.svg"),
+					 new DropObject('wood',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 35: -35,"sprites/items/wood.svg")]
 		this.prime.drop = this.drop
 
 	}

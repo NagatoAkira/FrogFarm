@@ -15,11 +15,13 @@ var tree01 = new Tree(150,150)
 var tree02 = new Tree(50,250)
 var berrybush01 = new BerryBush(250,150)
 
-var buttons = {openInventory: new Button(window.innerWidth-60, window.innerHeight-60,80,80,"Inventory",'sprites/animations/head.png')}
 
 var inventory = new Inventory()
 var healthbar = new HealthBar(30,30,5)
 var energybar = new EnergyBar(20,70,100)
+
+var buttons = {openInventory: new ButtonLink(inventory,window.innerWidth-60, window.innerHeight-60,80,80,"Inventory",'sprites/animations/head.png')}
+
 
 var updategameobjects = [player,tongue,tree01,tree02,berrybush01] // It needs to sort all gameobjects for overlapping
 

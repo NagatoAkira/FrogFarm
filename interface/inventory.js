@@ -137,10 +137,10 @@ class Inventory{
 		this.syncDynamicCells()
 
 		activecell.update()
-
+		/*
 		if(buttons.openInventory.isActivated()){
 			this.isVisible = !this.isVisible
-		} 
+		} */
 	}
 }
 

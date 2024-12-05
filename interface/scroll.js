@@ -92,13 +92,16 @@ class Scroll{
 		}
 	}
 	blockmove(){
+		let fstitem = this.items[0] // First object in scroll objects 
+		let lstitem = this.items[this.items.length-1] // Last object in scroll objects 
 		if(this.type == "Vertical"){
-		if(this.startPos.y > this.y+this.height){
-			this.y = this.startPos.y-this.height
+		if(this.startPos.y > this.y+this.height-fstitem.height){
+			this.y = this.startPos.y-this.height+fstitem.height
 		}
+			
 		
-		if(this.endPos.y < this.y+this.gap){
-			this.y = this.endPos.y-this.gap
+		if(this.endPos.y < this.y+this.gap+lstitem.height){
+			this.y = this.endPos.y-this.gap-lstitem.height
 		}
 		}
 

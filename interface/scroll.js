@@ -92,6 +92,7 @@ class Scroll{
 		}
 	}
 	blockmove(){
+		if(this.items[0]==null){return}
 		let fstitem = this.items[0] // First object in scroll objects 
 		let lstitem = this.items[this.items.length-1] // Last object in scroll objects 
 		if(this.type == "Vertical"){
@@ -140,9 +141,9 @@ class Scroll{
 	}
 }
 var scroll = new Scroll(150,150) // Test
-
+/*
 for(let i=0; i<20; i++){
 scroll.addItem(150,50)
-}
+}*/
 
 //console.log(scroll.width, scroll.height)

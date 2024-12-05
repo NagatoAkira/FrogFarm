@@ -103,8 +103,8 @@ class BerryBush{
 		this.self = this.prime.self
 		this.self.circle.radius *= 1
 
-		this.drop = [new DropObject('berrybush',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 3: -3,"sprites/nature/berry_bush.svg"),
-					 new DropObject('berrybush',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 3: -3,"sprites/nature/berry_bush.svg")]
+		this.drop = [new DropObject('berrybush',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 22: -22,"sprites/nature/berry_bush.svg"),
+					 new DropObject('berrybush',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 22: -22,"sprites/nature/berry_bush.svg")]
 		this.tagDrop()
 
 		this.prime.drop = this.drop

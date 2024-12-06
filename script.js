@@ -22,7 +22,6 @@ var energybar = new EnergyBar(20,70,100)
 
 var buttons = {openInventory: new ButtonLink(inventory,window.innerWidth-60, window.innerHeight-60,80,80,"Inventory",'sprites/animations/head.png')}
 
-
 var updategameobjects = [player,tongue,tree01,tree02,berrybush01] // It needs to sort all gameobjects for overlapping
 
 const fps = 60

@@ -108,14 +108,13 @@ class ScrollVertical{
 		//this.slider.y = -(this.y-this.startPos.y+this.gap)/max*height+add
 		// Move by slider
 		if(this.slider.isTouched){
-			let dir = (mouse.y - this.slider.y)>0 ? 1 : -1
-			dir *= 5
+			let dir = (mouse.y - this.slider.y-this.slider.h/2)>0 ? 1 : -1
+			dir *= 10
 
-			if(Math.abs(mouse.y - this.slider.y+this.slider.h/2) > Math.abs(dir)+1){
+			if(Math.abs(mouse.y - this.slider.y-this.slider.h/2) > Math.abs(dir)+1){
 				this.slider.y += dir
 				this.y -= dir/height*max
 			}
-			console.log(dir)
 		}else{
 			this.slider.y = -(this.y-this.startPos.y+this.gap)/max*height+add
 		}
@@ -135,13 +134,16 @@ class ScrollVertical{
 		let w = {w1:this.slider.X, w2:this.slider.X+this.slider.w}
 		let h = {h1:this.slider.Y, h2:this.slider.Y+this.slider.height}
 
-		if(mouse.x > w.w1 && mouse.x < w.w2){
-		if(mouse.y > h.h1 && mouse.y < h.h2){
-			return true
+		if(!this.slider.isTouched){
+			if(mouse.x > w.w1 && mouse.x < w.w2){
+			if(mouse.y > h.h1 && mouse.y < h.h2){
+				this.slider.isTouched = true
+			}
+			}
 		}
+		}else{
+			this.slider.isTouched = false
 		}
-		}
-		return false
 	}
 	drawSlider(){
 		ctx.fillStyle = 'rgba(0,0,0,0.5)'
@@ -159,16 +161,17 @@ class ScrollVertical{
 		this.drawSlider()
 	}
 	update(){
-		if(!this.slider.isTouched){this.move()} // Give possibility to make scroll
+		if(!this.slider.isTouched){
+		this.move() // Give possibility to make scroll
+		} 
 		this.moveSlider() // Move Slider
 
 		this.blockSliderMove() // To define where slider movement stop
 		this.blockmove() // To define where scroll movement stop
-		
 
 		this.draw()
 
-		this.slider.isTouched = this.detectUsingSlider()
+		this.detectUsingSlider() // If Slider is touches slider.isTouched will be activated
 
 		this.prev.mouse.x = mouse.x
 		this.prev.mouse.y = mouse.y

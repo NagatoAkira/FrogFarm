@@ -51,7 +51,7 @@ class PutStructure{
 		if(this.progressCircle.progress){
 			let circle = this.progressCircle
 			ctx.beginPath()
-			ctx.arc(mouse.x,mouse.y,circle.radius,0,(Math.PI*2*this.progressCircle.progress/100))
+			ctx.arc(mouse.x,mouse.y,circle.radius,Math.PI*1.5,Math.PI*1.5+(Math.PI*2*this.progressCircle.progress/100))
 			ctx.stroke()
 			ctx.closePath()
 		}

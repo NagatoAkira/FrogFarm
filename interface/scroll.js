@@ -39,6 +39,8 @@ class ScrollVertical{
 					   h: 10, w: 15, // moving part slider size
 					   x: 0, y: 0, // position of moving part
 					   isTouched: false} // check using slider 
+
+		this.isRegister = true // For turn off activity of scroll method
 	}
 	addItem(width,height){
 		this.items.push(new ScrollItem(width,height))
@@ -161,6 +163,8 @@ class ScrollVertical{
 		this.drawSlider()
 	}
 	update(){
+		if(!this.isRegister){return}
+			
 		if(!this.slider.isTouched){
 		this.move() // Give possibility to make scroll
 		} 

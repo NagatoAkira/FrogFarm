@@ -14,8 +14,6 @@ class Player{
 		this.velocity = {x:0,y:0}
 
 		this.speed = 7
-
-		 
 	}
 	move(){
 		let vec = getVector(0,0,map.dir.x,map.dir.y)
@@ -43,6 +41,13 @@ class Player{
 					let vec = getVector(gmobj.x, gmobj.y, this.self.x, this.self.y)
 					this.self.x = gmobj.x + vec.x*gmobj.circle.radius + 0.09
 					this.self.y = gmobj.y + vec.y*gmobj.circle.radius + 0.09
+				}
+			}
+			if(gmobj.collision.type == 'square'){
+				if(gmobj.detectCollisionState(this.self)){
+					let vec = getVector(gmobj.x, gmobj.y, this.self.x, this.self.y)
+					this.self.x -= this.velocity.x*this.speed
+					this.self.y += this.velocity.y*this.speed
 				}
 			}
 		}

@@ -24,6 +24,8 @@ var buttons = {openInventory: new ButtonLink(inventory,window.innerWidth-60, win
 
 var updategameobjects = [player,tongue,tree01,tree02,berrybush01] // It needs to sort all gameobjects for overlapping
 
+// Next wors with this
+putstructure.structure = new Structure(0,0,150,200)
 const fps = 60
 function main(){
 	setTimeout(()=>{
@@ -38,13 +40,17 @@ function main(){
 	updategameobjects.forEach((gmobj)=>{gmobj.update()})
 	updategameobjects.sort((a,b)=>a.self.y-b.self.y)
 
-	for(let btn in buttons){buttons[btn].update()}
+	for(let btn in buttons){buttons[btn].update()} // Update Buttons
 
 	inventory.update()
 	healthbar.update()
 	energybar.update()
 
 	scroll.update()
+
+	//putstructure.update()
+	//console.log(putstructure)
+
 
 	scene.update()
 	

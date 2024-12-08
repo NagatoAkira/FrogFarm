@@ -2,6 +2,7 @@ class Tongue{
 	constructor(){
 		this.self = new GameObject(player.self.x,player.self.y,20,20)
 		this.self.tag = "player"
+		this.self.name = "tongue"
 		this.self.circle.isVisible = false
 
 		this.damage = 5

@@ -5,25 +5,29 @@ class PutStructure{
 		this.progressCircle = {radius:20, width:5, progress:0}
 		this.progressCircle.isPressed = false
 
+		// The nearest object in scene
+		this.nearestGameObject = null
+		this.accessToPut = false // Access to put structure
+
 		// It is similar parameter but needed for aestetic needs
-		this.isPut = false
+		this.isPutAestetic = false
 	}
 	move(){
 		// This method has more code for aestetic needs
 		let tmp = {x:this.structure.self.x, y:this.structure.self.y}
 
 		// First take of structure
-		if(!this.isPut){
+		if(!this.isPutAestetic){
 			this.structure.self.x = mouse.x
 			this.structure.self.y = mouse.y
 		}
 		// After click transition to another way to put it
 		if(mouse.isClicked){
-			this.isPut = true
+			this.isPutAestetic = true
 		}
 		// Finally it will work everytime after...
 		if(mouse.isPressed){
-		if(this.isPut){
+		if(this.isPutAestetic){
 			this.structure.self.x = mouse.x
 			this.structure.self.y = mouse.y
 		}
@@ -34,7 +38,31 @@ class PutStructure{
 		this.progressCircle.isPressed = false	
 		}
 	}
+	findNearbyGameObject(){ // This method search the nearest object to this structure
+		if(this.structure == null){return} // If there isn't structure cancel operation
+		let near = scene.render[0] // temporary variable for storage current the nearest game object
+		let str = this.structure.self // Putting structure
+		for(let rnd in scene.render){
+			rnd = scene.render[rnd]
+			if(rnd.name == "tongue"){continue}
+			if(getDistance(str.x,str.y,rnd.x, rnd.y) < getDistance(str.x,str.y,near.x,near.y)){
+				near = rnd 
+			}
+		}
+		return near				
+	}
+	getAccessToPut(){ // This method check objects around before putting structure
+		// and give this access to put into this.nearestGameObject.collisionState
+		this.nearestGameObject = this.findNearbyGameObject()
+		if(this.nearestGameObject != null){
+			this.accessToPut = !this.nearestGameObject.detectCollisionState(this.structure.self)	
+		}
+	}	
 	put(){
+		if(!this.accessToPut){
+			return
+		}
+
 		if(this.progressCircle.progress > 100){
 			this.structure.isPut = true
 			this.structure.put()
@@ -59,6 +87,10 @@ class PutStructure{
 	drawGizmos(color = 'grey'){
 		ctx.globalAlpha = 0.35
 
+		if(!this.accessToPut){
+			color = 'red'
+		}
+
 		let self = this.structure.self
 		ctx.fillStyle = color
 		ctx.fillRect(self.x-self.width/2, self.y-self.height/2, self.width, self.height)
@@ -67,11 +99,13 @@ class PutStructure{
 	}
 	update(){
 		if(this.structure!=null){
-		this.drawGizmos()
+		this.drawGizmos('green')
 		this.drawProgressCircle()
 
 		this.move()
-		this.put()	
+		this.put()
+
+		this.getAccessToPut() // Get access to put game object 
 		}
 	}
 }
@@ -80,7 +114,7 @@ class Structure{
 		// Before putting we will storage all data there
 		this.self = {x:x,y:y,width:width,height:height}
 		this.image = new Image()
-		this.image.src = image
+		this.image.src = image==null ? '' : image 
 
 		// It works only once after we put that structure after it won't available
 		// Try to don't use this parameter double because it created for one use

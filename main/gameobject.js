@@ -15,14 +15,17 @@ class GameObject{
 		// Static Object (without animation)
 		this.images = {}
 		for(let img in images){
+			if(images['none']!=null){break} // cancel filling 'images' if it is empty
 			let param = images[img]
 			this.images[img] = {img:new Image(), x:param.x, y:param.y, w:param.w, h:param.h}
 			this.images[img].img.src = param.path
 		}
 
+
 		// Dynamic Object (with animation)
 		this.animations = {}
 		for(let frm in animations){
+			if(animations['none']!=null){break} // cancel filling 'animations' if it is empty
 			let param = animations[frm]
 			this.animations[frm] = {img:new Image(),w:param.w,h:param.h,curr:0,max:param.frames,x:param.x,y:param.y}
 			this.animations[frm].img.src = param.path // We put image file into animations for optimization 

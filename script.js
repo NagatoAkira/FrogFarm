@@ -48,7 +48,7 @@ function main(){
 
 	scroll.update()
 
-	//putstructure.update()
+	putstructure.update()
 	//console.log(putstructure)
 
 

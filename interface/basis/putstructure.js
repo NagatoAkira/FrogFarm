@@ -114,7 +114,7 @@ class Structure{
 		// Before putting we will storage all data there
 		this.self = {x:x,y:y,width:width,height:height}
 		this.image = new Image()
-		this.image.src = image==null ? '' : image 
+		this.image.src = image==null ? '' : image // detect presence of image link
 
 		// It works only once after we put that structure after it won't available
 		// Try to don't use this parameter double because it created for one use
@@ -134,5 +134,3 @@ class Structure{
 		this.put()
 	}
 }
-
-var putstructure = new PutStructure()

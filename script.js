@@ -24,8 +24,7 @@ var buttons = {openInventory: new ButtonLink(inventory,window.innerWidth-60, win
 
 var updategameobjects = [player,tongue,tree01,tree02,berrybush01] // It needs to sort all gameobjects for overlapping
 
-// Next wors with this
-putstructure.structure = new Structure(0,0,150,200)
+var windowchain = new WindowChain(500,500,200,200)
 const fps = 60
 function main(){
 	setTimeout(()=>{
@@ -46,11 +45,8 @@ function main(){
 	healthbar.update()
 	energybar.update()
 
-	scroll.update()
-
-	putstructure.update()
-	//console.log(putstructure)
-
+	//craftStructureSystem.update()
+	windowchain.update() 
 
 	scene.update()
 	

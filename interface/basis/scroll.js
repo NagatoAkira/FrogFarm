@@ -1,11 +1,9 @@
 class ScrollItem{
-	constructor(width,height){
-		this.width = width
-		this.height = height
+	constructor(self){
+		this.self = self
 	}
-	drawGizmos(x,y){
-		ctx.strokeStyle = "blue"
-		ctx.strokeRect(x-this.width/2,y-this.height/2,this.width,this.height)
+	update(){
+		this.self.update()
 	}
 }
 class ScrollVertical{
@@ -42,8 +40,8 @@ class ScrollVertical{
 
 		this.isRegister = true // For turn off activity of scroll method
 	}
-	addItem(width,height){
-		this.items.push(new ScrollItem(width,height))
+	addItem(self,width,height){ // Add any interface object in scroll
+		this.items.push(self)
 		
 		this.width = width > this.width ? width : this.width
 		this.height += this.gap + height	
@@ -153,14 +151,16 @@ class ScrollVertical{
 		ctx.fillStyle = 'rgba(255,0,0,0.5)'
 		ctx.fillRect(this.slider.x, this.slider.y,this.slider.w,this.slider.h)
 	}
-	draw(){
+	updateItemParams(){
+		// This needed to make scroll possible
 		let height = 0
 		for(let i in this.items){
 			let item = this.items[i]
 			height += item.height+this.gap
-			this.items[i].drawGizmos(this.x,this.y+height-item.height/2)
+			this.items[i].x = this.x
+			this.items[i].y = this.y+height-item.height
+			this.items[i].update()
 		}
-		this.drawSlider()
 	}
 	update(){
 		if(!this.isRegister){return}
@@ -173,7 +173,9 @@ class ScrollVertical{
 		this.blockSliderMove() // To define where slider movement stop
 		this.blockmove() // To define where scroll movement stop
 
-		this.draw()
+		this.drawSlider()
+
+		this.updateItemParams()
 
 		this.detectUsingSlider() // If Slider is touches slider.isTouched will be activated
 
@@ -181,10 +183,3 @@ class ScrollVertical{
 		this.prev.mouse.y = mouse.y
 	}
 }
-var scroll = new ScrollVertical(150,150) // Test
-
-for(let i=0; i<20; i++){
-scroll.addItem(150,50)
-}
-
-//console.log(scroll.width, scroll.height)

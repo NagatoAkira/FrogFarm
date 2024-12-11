@@ -158,7 +158,7 @@ class ScrollVertical{
 			let item = this.items[i]
 			height += item.height+this.gap
 			this.items[i].x = this.x
-			this.items[i].y = this.y+height-item.height
+			this.items[i].y = this.y+height-item.height/2
 			this.items[i].update()
 		}
 	}

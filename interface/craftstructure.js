@@ -15,6 +15,9 @@ class CraftStructureManager{
 		this.scroll = new ScrollVertical(x,y) 
 
 		this.put = new PutStructure()
+
+		// It needed to make possible be active only one window
+		this.activeWindow = null 
 	}
 	addCraft(){
 		let w,h
@@ -27,9 +30,18 @@ class CraftStructureManager{
 		this.scroll.update()
 		for(let s in this.scroll.items){
 			let scrl = this.scroll.items[s]
+			if(scrl.chain[0].button.button.isActive.by.click){
+				if(this.activeWindow!=null && this.activeWindow.id!=scrl.chain[0].id){
+					this.activeWindow.isVisible = false
+				}
+				this.activeWindow = scrl.chain[0]
+			}
 			if(scrl.chain[0].elements[0].isActive.by.click){
-				this.put.structure = scrl.structure
-				console.log(s)
+				this.put.structure = scrl.structure // Add to put structure
+				// Refill with new Structure object
+				scrl.structure = new Structure(scrl.structure.self.x, scrl.structure.self.y,
+											   scrl.structure.self.width, scrl.structure.self.height)
+				break
 			}
 		}
 		this.put.update()

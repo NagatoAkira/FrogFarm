@@ -1,5 +1,7 @@
 class Window{
 	constructor(x,y,width,height,elements){
+		this.id = parseInt(10**16*Math.random())
+
 		this.x = x
 		this.y = y
 

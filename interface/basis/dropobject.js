@@ -3,6 +3,7 @@ class DropObject{
 		this.id = 10**16*Math.random()
 
 		this.name = name
+		this.tag = [] // tags to define it functionals further
 
 		this.x = x
 		this.y = y

@@ -6,6 +6,7 @@ class ActiveCell{
 		this.drag = {}
 		this.drag.timerbeforeShowPressedObject = new FrameTimer(10) // Timer to draw kept object
 		this.drag.isPressed = false
+		this.drag.isWork = true // This varibale needed to control content of cell
 	}
 	drawGizmos(){
 		let gap = 5
@@ -59,6 +60,7 @@ class ActiveCell{
 		this.drag.timerbeforeShowPressedObject.activate()
 	}
 	dragObject(){
+		if(this.drag.isWork){ // Comfirm drag object to another cell
 		if(this.self!=null && !this.self.drag.isLock){
 		if(mouse.isClicked){ // Drag Objects with click
 		if(this.self!=null && this.prev!=null){
@@ -75,7 +77,7 @@ class ActiveCell{
 								this.prev.content = null
 								this.prev.amount = 0
 							}
-							this.prev = null
+							//this.prev = null
 							this.self = null
 							return
 						}
@@ -85,7 +87,7 @@ class ActiveCell{
 							this.prev.amount = 0
 							this.prev.content = null
 						}
-						this.prev = null
+						//this.prev = null
 						this.self = null
 					}
 				}
@@ -96,7 +98,7 @@ class ActiveCell{
 						this.self.amount = this.prev.amount
 						this.prev.content = null
 						this.prev.amount = 0
-						this.prev = null
+						//this.prev = null
 						this.self = null
 						return
 					}
@@ -107,9 +109,10 @@ class ActiveCell{
 						this.prev.amount = 0
 						this.prev.content = null
 					}
-					this.prev = null
+					//this.prev = null
 					this.self = null
 				}	
+		}
 		}
 		}
 		}

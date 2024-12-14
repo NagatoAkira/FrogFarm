@@ -126,6 +126,7 @@ class Inventory{
 			this.drawGizmos()
 			// Update Drop Object Description
 			this.updateDropObjectDescription()
+			
 			for(let c in this.cells){
 				this.cells[c].update()
 			}
@@ -135,12 +136,6 @@ class Inventory{
 		}
 
 		this.syncDynamicCells()
-
-		activecell.update()
-		/*
-		if(buttons.openInventory.isActivated()){
-			this.isVisible = !this.isVisible
-		} */
 	}
 }
 

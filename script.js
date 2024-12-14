@@ -24,13 +24,16 @@ var buttons = {openInventory: new ButtonLink(inventory,window.innerWidth-60, win
 
 var updategameobjects = [player,tongue,tree01,tree02,berrybush01] // It needs to sort all gameobjects for overlapping
 
+let transfer = new TransferCells() // Test 
+transfer.addOutput("test",new Cell(null,550,350,50,50))
+
 const fps = 60
 function main(){
 	setTimeout(()=>{
 	window.requestAnimationFrame(main)
 	}, 1000/fps)
 	gameUpdate()
-
+	
 	player.move()
 	player.collide()
 	camera.update()
@@ -39,15 +42,20 @@ function main(){
 	updategameobjects.sort((a,b)=>a.self.y-b.self.y)
 
 	for(let btn in buttons){buttons[btn].update()} // Update Buttons
-
-	inventory.update()
+ 	// Inventory updates in buttonlink function as window object
 	healthbar.update()
 	energybar.update()
 
-	craftStructureSystem.update() 
+	craftStructureSystem.update()
+	
+	if(inventory.isVisible){
+	transfer.update() 
+	}
 
 	scene.update()
 	
+	activecell.update()
+
 	mouse.isClicked = false // To register click of mouse
 	mouse.scroll = null // If player doesn't scroll null it
 	defineMapDirection() // Define Direction for Player

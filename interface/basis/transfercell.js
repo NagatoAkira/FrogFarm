@@ -9,6 +9,10 @@ class TransferCells{
 
 		this.time = 0 // Necessary time for full complete one cycle of transfer
 		this.inProgress = false // It will be activated after transfer progress start
+
+		// That (this.active) variable to view current proccesses 
+		this.active = {}
+		this.active.receipt = null // To view current active receipt in progress
 	}
 	addInput(name,cell,condition){
 		// Condition to understand what type cells can be into
@@ -63,8 +67,21 @@ class TransferCells{
 	}
 	}
 	transfer(){
-	let receipt = this.autoSearchReceipt()
-	if(receipt!=null){
+	// Define receipt parameters
+	if(this.active.receipt == null){
+		let receipt = this.autoSearchReceipt()
+		this.active.receipt = receipt
+		if(receipt!=null){
+			this.time = this.active.receipt.time
+		}
+	}
+	// Wait before transformation
+	if(this.active.receipt!=null){
+		this.time--
+	}
+	// Activate transfer
+	if(this.active.receipt!=null && this.time <= 0){
+		let receipt = this.active.receipt
 		for(let name in receipt.output){
 			this.output[name].cell.amount++
 			this.output[name].cell.content = this.input['input'].cell.content // Attention: swap it and add craft system
@@ -75,6 +92,9 @@ class TransferCells{
 				this.input[name].cell.content = null
 			}
 		}
+		// Restore Data
+		this.active.receipt = null
+		this.time = 0
 	}
 	}
 	updateAllCells(){

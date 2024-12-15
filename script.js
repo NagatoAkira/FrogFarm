@@ -49,6 +49,10 @@ function main(){
 	energybar.update()
 
 	craftStructureSystem.update()
+
+	if(mouse.isClicked){
+		console.log(ctx.font)
+	}
 	
 	if(inventory.isVisible){
 	transfer.update() 

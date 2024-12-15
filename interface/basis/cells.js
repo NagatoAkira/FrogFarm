@@ -201,7 +201,7 @@ class Cell{
 			ctx.strokeRect(this.x-this.width/2+gap, this.y-this.height/2+gap, this.width-gap*2, this.height-gap*2)
 
 			// Write amount of objects
-			ctx.font = "15px Roboto"
+			//ctx.font = "15px Roboto"
 			ctx.fillStyle = "black"
 			ctx.fillText(`${this.amount}`, this.x+this.width/2-11, this.y+this.height/2-5)	
 		}

@@ -4,6 +4,8 @@ ctx = canvas.getContext('2d')
 canvas.height = window.innerHeight
 canvas.width = window.innerWidth
 
+ctx.font = "15px Roboto"
+
 // Scene,camera,player and tongue must be global
 var scene = new Scene()
 var camera = new Camera()
@@ -49,10 +51,6 @@ function main(){
 	energybar.update()
 
 	craftStructureSystem.update()
-
-	if(mouse.isClicked){
-		console.log(ctx.font)
-	}
 	
 	if(inventory.isVisible){
 	transfer.update() 

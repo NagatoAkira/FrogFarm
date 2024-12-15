@@ -4,6 +4,11 @@ class TransferCells{
 		// Input and Output
 		this.input = {}
 		this.output = {}
+
+		this.receipts = []
+
+		this.time = 0 // Necessary time for full complete one cycle of transfer
+		this.inProgress = false // It will be activated after transfer progress start
 	}
 	addInput(name,cell,condition){
 		// Condition to understand what type cells can be into
@@ -14,27 +19,63 @@ class TransferCells{
 		this.output[name] = {cell:cell}
 	}
 	checkConditions(){
-		activecell.drag.isWork = true
 		if(mouse.isClicked){
 		if(activecell.prev!=null && activecell.self!=null){
 		for(let cell in this.input){ // For input cells
-			cell = this.output[cell]
+			cell = this.input[cell]
+			cell.cell.drag.isLock = false
 			if(cell.cell.id == activecell.self.id){
 			if(!cell.condition){
-				activecell.drag.isWork = false
-				return
+				cell.cell.drag.isLock = true
 			}
 			}
 		}
 		for(let cell in this.output){ // For output cells
 			cell = this.output[cell]
+			cell.cell.drag.isLock = false
 			if(cell.cell.id == activecell.self.id){
-				activecell.drag.isWork = false
-				return
+				cell.cell.drag.isLock = true 
 			}
 		}
 		}
 		}
+	}
+	addReceipt(name, input, output, time){ 
+	// Example for variable 'input': {'name of input cell':'input drop object', ...}
+	// With 'output' we do similar {'name of output cell':'output drop object', ...}
+	this.receipts[name] = {input:input, output:output, time:time}
+	}
+	autoSearchReceipt(){ // Use content of cells and auto find necessary receipt
+	for(let receipt in this.receipts){
+		receipt = this.receipts[receipt]
+		let count = 0
+		for(let cell in this.input){
+			let inputcontent = this.input[cell].cell.content
+			if(inputcontent!=null){
+			if(receipt.input[cell] == inputcontent.name){
+				count++
+			}
+			}
+		}
+		if(Object.keys(receipt.input).length == count){
+			return receipt
+		}
+	}
+	}
+	transfer(){
+	let receipt = this.autoSearchReceipt()
+	if(receipt!=null){
+		for(let name in receipt.output){
+			this.output[name].cell.amount++
+			this.output[name].cell.content = this.input['input'].cell.content // Attention: swap it and add craft system
+		}
+		for(let name in receipt.input){
+			this.input[name].cell.amount--
+			if(this.input[name].cell.amount<=0){
+				this.input[name].cell.content = null
+			}
+		}
+	}
 	}
 	updateAllCells(){
 		for(let cell in this.input){
@@ -47,5 +88,7 @@ class TransferCells{
 	update(){
 		this.updateAllCells()
 		this.checkConditions()
+
+		this.transfer()
 	}
 }

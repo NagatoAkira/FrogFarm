@@ -22,7 +22,7 @@ class TransferCells{
 	addOutput(name,cell){
 		this.output[name] = {cell:cell}
 	}
-	checkConditions(){
+	checkConditions(){ // Stop unnecessary actions
 		if(mouse.isClicked){
 		if(activecell.prev!=null && activecell.self!=null){
 		for(let cell in this.input){ // For input cells

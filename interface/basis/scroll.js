@@ -121,6 +121,9 @@ class ScrollVertical{
 	}
 	blockSliderMove(){
 		// Block movement
+		if(this.slider.height > this.height){
+			this.slider.y = this.startPos.y
+		} // It stops move slider if there isn't enough space
 		if(this.startPos.y > this.slider.y){
 			this.slider.y = this.startPos.y
 		}

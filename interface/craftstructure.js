@@ -1,12 +1,12 @@
 class CraftOneStructure{
-	constructor(width,height){
+	constructor(width,height,name){
 		// Position not needed to fill
 		// It will be implemented into scroll
 		//(scroll ignore position and use own)
 		this.self = new WindowChain(0,0,width,height)
 		this.self.addChild(180,20,180,100,
-						   new ButtonLink(null,10,20,30,20,"next"),
-						   [new Button(10,35,30,20,'open')])
+						   new ButtonLink(null,0,0,width,height,name),
+						   [new Button(0,35,30,20,'craft')])
 		this.self.structure = new Structure(0,0,100,100)
 	}
 }
@@ -19,11 +19,11 @@ class CraftStructureManager{
 		// It needed to make possible be active only one window
 		this.activeWindow = null 
 	}
-	addCraft(){
+	addCraft(name){
 		let w,h
 		w = 150
 		h = 70
-		let crftitm = new CraftOneStructure(w,h)
+		let crftitm = new CraftOneStructure(w,h,name)
 		this.scroll.addItem(crftitm.self,w,h)
 	}
 	update(){
@@ -37,10 +37,18 @@ class CraftStructureManager{
 				this.activeWindow = scrl.chain[0]
 			}
 			if(scrl.chain[0].elements[0].isActive.by.click){
-				this.put.structure = scrl.structure // Add to put structure
-				// Refill with new Structure object
-				scrl.structure = new Structure(scrl.structure.self.x, scrl.structure.self.y,
+				let btn = scrl.chain[0].elements[0]
+				if(btn.text == 'put'){
+					btn.text = 'craft'
+					btn = null
+					this.put.structure = scrl.structure // Add to put structure
+					// Refill with new Structure object
+					scrl.structure = new Structure(scrl.structure.self.x, scrl.structure.self.y,
 											   scrl.structure.self.width, scrl.structure.self.height)
+				}
+				if(btn != null && btn.text == 'craft'){
+					btn.text = 'put'
+				}
 				break
 			}
 		}
@@ -48,7 +56,8 @@ class CraftStructureManager{
 	}
 }
 var craftStructureSystem = new CraftStructureManager(120,50)
-for(let i=0; i<20; i++){
-	craftStructureSystem.addCraft()
-}
+
+craftStructureSystem.addCraft("Bonfire")
+
+
 

@@ -1,5 +1,5 @@
 class CraftOneStructure{
-	constructor(width,height,name){
+	constructor(width,height,name,images,animations){
 		// Position not needed to fill
 		// It will be implemented into scroll
 		//(scroll ignore position and use own)
@@ -7,7 +7,7 @@ class CraftOneStructure{
 		this.self.addChild(180,20,180,100,
 						   new ButtonLink(null,0,0,width,height,name),
 						   [new Button(0,35,30,20,'craft')])
-		this.self.structure = new Structure(0,0,100,100)
+		this.self.structure = new GhostStructure(0,0,100,100,images,animations)
 	}
 }
 class CraftStructureManager{
@@ -43,8 +43,10 @@ class CraftStructureManager{
 					btn = null
 					this.put.structure = scrl.structure // Add to put structure
 					// Refill with new Structure object
-					scrl.structure = new Structure(scrl.structure.self.x, scrl.structure.self.y,
-											   scrl.structure.self.width, scrl.structure.self.height)
+					scrl.structure = new GhostStructure(scrl.structure.self.x, scrl.structure.self.y,
+											   			scrl.structure.self.width, scrl.structure.self.height,
+											   			scrl.structure.self.images,
+											   			scrl.structure.self.animations)
 				}
 				if(btn != null && btn.text == 'craft'){
 					btn.text = 'put'

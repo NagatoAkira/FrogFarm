@@ -68,25 +68,20 @@ class ActiveCell{
 			if(this.prev.content != null && this.self.content != null){ 
 					if(this.prev.content.name == this.self.content.name){ // If drag into cell with same object
 						if(this.drag.isPressed){ // If mouse pressed swap all objects from cells
-							if(this.self.amount + this.prev.amount > this.self.max){
-								this.self.amount = this.self.max
-								this.prev.amount = this.self.amount+this.prev.amount-this.self.max
-							}
-							else{
-								this.self.amount += this.prev.amount
-								this.prev.content = null
-								this.prev.amount = 0
+							
+							let rem = this.self.add(this.prev.amount)
+							if(rem > 0){
+								this.prev.amount = rem
+							}else{
+								this.prev.substruct(this.prev.amount)
 							}
 							//this.prev = null
 							this.self = null
 							return
 						}
-						this.prev.amount--
-						this.self.amount++
-						if(this.prev.amount <= 0){
-							this.prev.amount = 0
-							this.prev.content = null
-						}
+						this.prev.substruct(1)
+						this.self.add(1)
+	
 						//this.prev = null
 						this.self = null
 					}
@@ -154,6 +149,25 @@ class Cell{
 		// Drag Operations
 		this.drag = {}
 		this.drag.isLock = false
+	}
+	add(amount){ // Add amount and return ramainder 
+		if(amount+this.amount > this.max){
+			this.amount = this.max
+			return amount+this.amount-this.max
+		}else{
+			this.amount += amount
+			return 0
+		}
+	}
+	substruct(amount){ // Subtract given amount and return it
+		if(amount < this.amount){
+			this.amount -= amount
+			return amount
+		}else{
+			this.amount = 0
+			this.content = null
+			return this.amount
+		}
 	}
 	isActivated(by="click"){
 		let check

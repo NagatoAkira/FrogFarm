@@ -65,6 +65,12 @@ class DropObject{
 		}
 		}
 	}
+	reload(x,y){ // Reload parameters to repeat drop
+		this.x = x
+		this.y = y
+		this.isCatched = false
+		this.dropTimer.recharge()
+	}
 	update(){
 		if(this.isVisible){
 			this.draw()

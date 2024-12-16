@@ -84,17 +84,16 @@ class PutStructure{
 		}
 	}
 }
-class Structure{
-	constructor(x,y,width,height,image){
+class GhostStructure{ // 'Ghost' because it is transition class for put structure 
+	constructor(x,y,width,height,images,animations){
 		// Before putting we will storage all data there
 		this.self = {x:x,y:y,width:width,height:height}
-		this.image = new Image()
-		this.image.src = image==null ? '' : image // detect presence of image link
 	}
 	put(){
 		// After putting all data will transform to GameObject
 		this.self = new GameObject(this.self.x, this.self.y,
-								   this.self.width, this.self.height)
+								   this.self.width, this.self.height,
+								   images, animations)
 		this.self.collision.type = 'square'
 		//{self:{path:this.image.src,x:0,y:0}}
 	}

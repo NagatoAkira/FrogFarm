@@ -20,9 +20,6 @@ class DropInteract{ // Only by tongue
 			}
 		}
 	}
-	recharge(){
-		this.time = this.recharge
-	}
 	update(){
 		this.drop()
 	}

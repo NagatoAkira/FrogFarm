@@ -90,20 +90,17 @@ class ActiveCell{
 			if(this.prev.content != null && this.self.content == null){ // If drag into empty cell
 					if(this.drag.isPressed){ // If mouse pressed swap all objects from cells
 						this.self.content = this.prev.content
-						this.self.amount = this.prev.amount
-						this.prev.content = null
-						this.prev.amount = 0
+						this.self.add(this.prev.amount)
+						this.prev.substruct(this.prev.amount)
+						
 						//this.prev = null
 						this.self = null
 						return
 					}
 					this.self.content = this.prev.content
-					this.prev.amount--
-					this.self.amount++
-					if(this.prev.amount <= 0){
-						this.prev.amount = 0
-						this.prev.content = null
-					}
+					this.prev.substruct(1)
+					this.self.add(1)
+					
 					//this.prev = null
 					this.self = null
 				}	

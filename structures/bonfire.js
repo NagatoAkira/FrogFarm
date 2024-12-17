@@ -18,6 +18,7 @@ class Bonfire{
 		this.self = this.prime.self
 
 		this.prime.dropinteract.time = 60*3
+		this.prime.dropinteract.recharge = this.prime.dropinteract.time
 		this.prime.dropinteract.inProcess = false
 	}
 	dropCookedDish(){
@@ -31,14 +32,17 @@ class Bonfire{
 
 				let drop = this.prime.dropinteract.content[0]
 				drop.reload(this.self.x, this.self.y)
-				drop.isVisible = true
+				this.prime.dropinteract.drop()
+				//drop.isVisible = true
 
+				if(drop.isVisible){
 				this.prime.dropinteract.content[0] = null
 				if(activecell.self!=null && activecell.self.content!=null){
 					activecell.self.substruct(1)
 					activecell.self = null
 				}
 				this.prime.dropinteract.inProcess = false 
+				}
 			}
 		}
 		}
@@ -50,6 +54,7 @@ class Bonfire{
 			let test = new DropObject('berrybush',this.self.x,this.self.y,
 									  30,30,22,"sprites/nature/berry_bush.svg")
 			this.prime.dropinteract.content[0] = test
+			this.prime.dropinteract.time = this.prime.dropinteract.recharge
 			this.prime.dropinteract.inProcess = true
 		}
 		}

@@ -58,6 +58,22 @@ class DynamicCells{ // Part of Inventory
 			this.cells[c].drawDropObject()
 		}
 	}
+	drawTookDropObject(){ // If player took object it will be shown on tongue
+		if(mouse.isPressed){
+		if(activecell.self != null && activecell.self.content != null){
+			for(let c in this.cells){
+				if(this.cells[c].content!=null){
+				if(this.cells[c].content.id == activecell.self.content.id){
+					let tmp = this.cells[c].content
+					ctx.drawImage(tmp.Image, tongue.self.x-tmp.width/2, tongue.self.y-tmp.height/2, 
+											 tmp.width, tmp.height)
+					return
+				}
+				}
+			}
+		}
+		}
+	}
 	drawBackground(){
 		if(this.isBackground){
 			let gap = 5
@@ -69,6 +85,7 @@ class DynamicCells{ // Part of Inventory
 	}	
 	update(){
 		this.drawBackground()
+		this.drawTookDropObject()
 		if(!this.isLock){
 			for(let c in this.cells){this.cells[c].update()}
 		}else{

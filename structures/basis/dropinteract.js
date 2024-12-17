@@ -6,7 +6,10 @@ class DropInteract{ // Only by tongue
 		content == null ? null:this.content.push(content)
 
 		this.time = time==null ? 0:time // Time after drop object will be dropped
-		this.recharge = time // later we recharge timer in given number
+		this.max = time // later we recharge timer in given number
+
+		this.circle = {}
+		this.circle.radius = 25
 	}
 	add(content){
 		this.content.push(content)
@@ -20,7 +23,11 @@ class DropInteract{ // Only by tongue
 			}
 		}
 	}
-	update(){
-		this.drop()
+	drawProgressCircle(){
+		ctx.strokeStyle = 'blue'
+		ctx.beginPath()
+		ctx.arc(mouse.x, mouse.y,this.circle.radius, Math.PI*1.5, Math.PI*1.5+this.time/this.max*Math.PI*2)
+		ctx.stroke()
+		ctx.closePath()
 	}
 }

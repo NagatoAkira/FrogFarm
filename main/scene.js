@@ -4,6 +4,8 @@ class Scene{
 		this.render = [] // Gameobjects which must be rendered by scene
 
 		this.dropobjects = [] // Collectable objects 
+
+		this.structures = [] // All structures
 	}
 	draw(){
 		for(let rnd in this.render){
@@ -11,6 +13,9 @@ class Scene{
 		}
 		for(let drp in this.dropobjects){
 			this.dropobjects[drp].update()
+		}
+		for(let str in this.structures){
+			this.structures[str].update()
 		}
 	}
 	detectRenderable(){ // Detect all gameobjects which must be rendered

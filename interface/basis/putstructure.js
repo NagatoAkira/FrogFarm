@@ -18,6 +18,7 @@ class PutStructure{
 		for(let rnd in scene.render){
 			rnd = scene.render[rnd]
 			if(rnd.name == "tongue"){continue}
+			if(!rnd.isVisible){continue}
 			if(getDistance(str.x,str.y,rnd.x, rnd.y) < getDistance(str.x,str.y,near.x,near.y)){
 				near = rnd 
 			}
@@ -85,16 +86,25 @@ class PutStructure{
 	}
 }
 class GhostStructure{ // 'Ghost' because it is transition class for put structure 
-	constructor(x,y,width,height,images,animations){
+	constructor(structure){
 		// Before putting we will storage all data there
-		this.self = {x:x,y:y,width:width,height:height}
+		this.prime = structure
+		this.prime.self.isVisible = false
+
+		let self = this.prime.self
+		this.self = {x:self.x,y:self.y,
+					 width:self.width,height:self.height,
+					 image:self.images['self']}
 	}
 	put(){
 		// After putting all data will transform to GameObject
+		this.prime.self.x = this.self.x
+		this.prime.self.y = this.self.y
+		this.prime.self.isVisible = true
+		/*
 		this.self = new GameObject(this.self.x, this.self.y,
 								   this.self.width, this.self.height,
-								   images, animations)
-		this.self.collision.type = 'square'
+								   images, animations)*/
 		//{self:{path:this.image.src,x:0,y:0}}
 	}
 }

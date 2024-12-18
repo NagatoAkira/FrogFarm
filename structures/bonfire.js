@@ -10,6 +10,9 @@ class Structure{
 		h = this.self.height
 		return (getDistance(this.self.x, this.self.y, tongue.self.x, tongue.self.y) < (w>h?h:w))
 	}
+	pin(structure){ // Add structure to scene object
+		scene.structures.push(structure)
+	}
 }
 
 class Bonfire{
@@ -20,8 +23,15 @@ class Bonfire{
 		this.prime.dropinteract.time = 60*3
 		this.prime.dropinteract.max = this.prime.dropinteract.time
 		this.prime.dropinteract.inProcess = false
+
+		// Attention: You need add this stroke in the end of every structure object
+		// It is necessary to update every structure functional 
+		this.prime.pin(this) 
 	}
 	dropCookedDish(){
+		// It won't work if you didn't chose the cell
+		if(activecell.self==null || activecell.self.content==null){return}
+
 		//let drop = this.prime.dropinteract.content[0]
 		let inProcess = this.prime.dropinteract.inProcess
 
@@ -53,7 +63,6 @@ class Bonfire{
 		// Condition to drop cooked item
 		if(!inProcess){
 		if(this.prime.dropinteract.content[0]==null){
-		if(activecell.self!=null && activecell.self.content!=null){
 			// Attention: It is test variant(Later you should make full craft system)
 			let test = new DropObject('berrybush',this.self.x,this.self.y,
 									  30,30,22,"sprites/nature/berry_bush.svg")
@@ -65,20 +74,11 @@ class Bonfire{
 			this.prime.dropinteract.content[0] = null
 		}
 		}
-		}
 	}
 	update(){
 		this.dropCookedDish()
 	}
-	copy(){
-		for(let gmobj in scene.gameobjects){
-			let obj = scene.gameobjects[gmobj]
-			if(obj.id == this.self.id){
-				delete scene.gameobjects[gmobj]
-				scene.gameobjects.filter(n=>n)
-				break
-			}
-		}
-		return (new this.constructor(this.self.x, this.self.y))
+	copy(x,y){
+		return (new this.constructor(x,y))
 	}
 }

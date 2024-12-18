@@ -29,6 +29,7 @@ class Player{
 		for(let rnd in scene.render){
 			rnd = scene.render[rnd]
 			if(rnd.tag == "player"){continue}
+			if(!rnd.isVisible){continue}
 			let dist = getDistance(this.self.x, this.self.y, rnd.x, rnd.y)
 			if(dist < tmp){
 				tmp = dist

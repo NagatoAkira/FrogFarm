@@ -70,4 +70,15 @@ class Bonfire{
 	update(){
 		this.dropCookedDish()
 	}
+	copy(){
+		for(let gmobj in scene.gameobjects){
+			let obj = scene.gameobjects[gmobj]
+			if(obj.id == this.self.id){
+				delete scene.gameobjects[gmobj]
+				scene.gameobjects.filter(n=>n)
+				break
+			}
+		}
+		return (new this.constructor(this.self.x, this.self.y))
+	}
 }

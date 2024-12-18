@@ -17,6 +17,7 @@ var tree01 = new Tree(150,150)
 var tree02 = new Tree(50,250)
 var berrybush01 = new BerryBush(250,150)
 var bonfire = new Bonfire(150,350)
+bonfire = bonfire.copy()
 
 var inventory = new Inventory()
 var healthbar = new HealthBar(30,30,5)

@@ -84,7 +84,8 @@ class TransferCells{
 		let receipt = this.active.receipt
 		for(let name in receipt.output){
 			this.output[name].cell.amount++
-			this.output[name].cell.content = this.input['input'].cell.content // Attention: swap it and add craft system
+			// Test Variant of Carft System
+			this.output[name].cell.content = DropObjectLib.read(receipt.output[name],null,null) // Attention: swap it and add craft system
 		}
 		for(let name in receipt.input){
 			this.input[name].cell.amount--

@@ -30,10 +30,12 @@ var updategameobjects = [player,tongue,tree01,tree02,berrybush01] // It needs to
 var craftStructureSystem = new CraftStructureManager(120,50)
 craftStructureSystem.addCraft(new Bonfire(150,450),"Bonfire")
 
+// TEST
 let transfer = new TransferCells() // Test
 transfer.addInput("input",new Cell(null,550,350,50,50),true)
 transfer.addOutput("output",new Cell(null,550,410,50,50))
-transfer.addReceipt("fried berries", {"input":"berrybush"}, {"output":"fried berries"}, 60*5)
+transfer.addReceipt("fried berries", {"input":"berrybush"}, {"output":"berrybush"}, 60*5)
+
 
 const fps = 60
 function main(){

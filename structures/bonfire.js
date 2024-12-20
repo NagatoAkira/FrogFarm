@@ -47,6 +47,8 @@ class Bonfire{
 				//drop.isVisible = true
 
 				if(drop.isVisible){
+				this.prime.dropinteract.content[0].speed = player.self.x>this.self.x ? -22:22
+
 				this.prime.dropinteract.content[0] = null
 				if(activecell.self!=null && activecell.self.content!=null){
 					activecell.self.substruct(1)
@@ -64,8 +66,7 @@ class Bonfire{
 		if(!inProcess){
 		if(this.prime.dropinteract.content[0]==null){
 			// Attention: It is test variant(Later you should make full craft system)
-			let test = new DropObject('berrybush',this.self.x,this.self.y,
-									  30,30,22,"sprites/nature/berry_bush.svg")
+			let test = DropObjectLib.read(activecell.self.content.name,this.self.x,this.self.y,null)
 			this.prime.dropinteract.content[0] = test
 			this.prime.dropinteract.time = this.prime.dropinteract.max	
 			this.prime.dropinteract.inProcess = true

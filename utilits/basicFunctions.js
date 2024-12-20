@@ -25,7 +25,7 @@ function getVector(x1,y1,x2,y2){
 		return {x:0,y:0}
 	}
 }
-// Draw Cirlce
+// Draw Circle
 function drawCircle(x,y,radius){
 ctx.strokeStyle = 'green'
 ctx.beginPath()

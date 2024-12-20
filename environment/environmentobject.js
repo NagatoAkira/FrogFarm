@@ -4,8 +4,8 @@ class Tree{
 		this.self = this.prime.self
 		this.self.circle.radius *= 1.5
 
-		this.drop = [new DropObject('wood',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 35: -35,"sprites/items/wood.svg"),
-					 new DropObject('wood',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 35: -35,"sprites/items/wood.svg")]
+		this.drop = [DropObjectLib.read('wood',x,y+Math.random()*20, Math.random()>0.5 ? 35: -35),
+					 DropObjectLib.read('wood',x,y+Math.random()*20, Math.random()>0.5 ? 35: -35)]
 		this.prime.drop = this.drop
 
 	}
@@ -21,7 +21,7 @@ class Tree{
 }
 
 class BerryBush{
-	tagDrop(){
+	tagDrop(){ // It needed because it had Food classification
 		for(let drp in this.drop){
 			this.drop[drp].isUseable = true
 			this.drop[drp].tag = 'food'
@@ -33,8 +33,8 @@ class BerryBush{
 		this.self = this.prime.self
 		this.self.circle.radius *= 1
 
-		this.drop = [new DropObject('berrybush',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 22: -22,"sprites/nature/berry_bush.svg"),
-					 new DropObject('berrybush',x,y+Math.random()*20,30,30,Math.random()>0.5 ? 22: -22,"sprites/nature/berry_bush.svg")]
+		this.drop = [DropObjectLib.read('berrybush',x,y+Math.random()*20, Math.random()>0.5 ? 22: -22),
+					 DropObjectLib.read('berrybush',x,y+Math.random()*20, Math.random()>0.5 ? 22: -22)]
 		this.tagDrop()
 
 		this.prime.drop = this.drop

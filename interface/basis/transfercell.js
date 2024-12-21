@@ -68,15 +68,14 @@ class TransferCells{
 	}
 	transfer(){
 	// Define receipt parameters
-	if(this.active.receipt == null){
-		let receipt = this.autoSearchReceipt()
-		this.active.receipt = receipt
-		if(receipt!=null){
-			this.time = this.active.receipt.time
-		}
-	}
+	let receipt = this.autoSearchReceipt()
+	this.active.receipt = receipt
 	// Wait before transformation
 	if(this.active.receipt!=null){
+		if(this.time==0){
+			this.time = this.active.receipt.time
+		}
+		console.log(this.time)
 		this.time--
 	}
 	// Activate transfer

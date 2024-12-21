@@ -28,7 +28,8 @@ var buttons = {openInventory: new ButtonLink(inventory,window.innerWidth-60, win
 var updategameobjects = [player,tongue,tree01,tree02,berrybush01] // It needs to sort all gameobjects for overlapping
 
 var craftStructureSystem = new CraftStructureManager(120,50)
-craftStructureSystem.addCraft(new Bonfire(150,450),"Bonfire")
+craftStructureSystem.addCraft(new Bonfire(),"Bonfire")
+craftStructureSystem.addCraft(new Furnace(),"Furnace")
 
 // TEST
 let transfer = new TransferCells() // Test

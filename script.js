@@ -31,13 +31,6 @@ var craftStructureSystem = new CraftStructureManager(120,50)
 craftStructureSystem.addCraft(new Bonfire(),"Bonfire")
 craftStructureSystem.addCraft(new Furnace(),"Furnace")
 
-// TEST
-let transfer = new TransferCells() // Test
-transfer.addInput("input",new Cell(null,550,350,50,50),true)
-transfer.addOutput("output",new Cell(null,550,410,50,50))
-transfer.addReceipt("fried berries", {"input":"berrybush"}, {"output":"berrybush"}, 60*5)
-
-
 const fps = 60
 function main(){
 	setTimeout(()=>{
@@ -58,11 +51,6 @@ function main(){
 	energybar.update()
 
 	craftStructureSystem.update()
-	
-	if(inventory.isVisible){
-	transfer.update() 
-	}
-
 	scene.update()
 	
 	activecell.update()

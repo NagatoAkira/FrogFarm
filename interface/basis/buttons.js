@@ -39,10 +39,8 @@ class Button{
 		return false
 	}
 	drawGizmos(){
-		if(this.isVisible){
-			ctx.strokeStyle = "blue"
-			ctx.strokeRect(this.x-this.width/2, this.y-this.height/2, this.width, this.height) 
-		}
+		ctx.strokeStyle = "blue"
+		ctx.strokeRect(this.x-this.width/2, this.y-this.height/2, this.width, this.height) 
 	}
 	drawText(){
 		let size = ctx.measureText(this.text) // Text size in pixels

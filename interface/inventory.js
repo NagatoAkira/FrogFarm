@@ -23,6 +23,7 @@ class Inventory{
 		// Position of all inventory
 		this.x = window.innerWidth/2
 		this.y = window.innerHeight/2
+		this.prev = {x:this.x, y:this.y} // Previous position to set anchor point
 
 		// Size of Every Cell
 		this.params = {cell:{width:50, height:50}}
@@ -117,6 +118,29 @@ class Inventory{
 		}
 		this.dropObjectDescription.drawDropObject() 
 	}
+	setAnchors(){ // To make following elements to inventory position
+		function setAnchorPoint(element,_this){
+			element.x -= _this.prev.x
+			element.y -= _this.prev.y
+
+			element.x += _this.x
+			element.y += _this.y
+		}
+
+		setAnchorPoint(this.dropObjectDescription,this)
+		for(let c in this.cells){
+			setAnchorPoint(this.cells[c],this)
+		}
+		for(let c in this.copy_dynamiccells.cells){
+			setAnchorPoint(this.copy_dynamiccells.cells[c],this)
+		}
+		for(let btn in this.buttons.buttons){
+			setAnchorPoint(this.buttons.buttons[btn],this)
+		}
+
+		this.prev.x = this.x
+		this.prev.y = this.y
+	}
 	update(){
 		// Update Dynamic Cells
 		this.dynamiccells.update()
@@ -135,6 +159,7 @@ class Inventory{
 			this.buttons.update()
 		}
 
+		this.setAnchors()
 		this.syncDynamicCells()
 	}
 }

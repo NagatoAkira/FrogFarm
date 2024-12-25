@@ -31,6 +31,9 @@ var craftStructureSystem = new CraftStructureManager(120,50)
 craftStructureSystem.addCraft(new Bonfire(),"Bonfire")
 craftStructureSystem.addCraft(new Furnace(),"Furnace")
 
+// TEST
+var deleteStr = new DeleteStructure()
+
 const fps = 60
 function main(){
 	setTimeout(()=>{
@@ -51,6 +54,8 @@ function main(){
 	energybar.update()
 
 	craftStructureSystem.update()
+	deleteStr.update()
+
 	scene.update()
 	
 	activecell.update()

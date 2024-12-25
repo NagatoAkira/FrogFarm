@@ -44,6 +44,7 @@ class CraftStructureManager{
 					this.put.structure = scrl.structure // Add to put structure
 					// Refill with new Structure object
 					scrl.structure = new GhostStructure(scrl.structure.prime.copy())
+					console.log(scene.structures)
 				}
 				if(btn != null && btn.text == 'craft'){
 					btn.text = 'put'

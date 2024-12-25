@@ -61,10 +61,11 @@ class DeleteStructure{
 			if(mouse.isClicked && !this.button.isActive.by.press){
 			if(curr!=null){
 				this.current = curr
+				break
 			}else{
 				this.current = null
+
 			}
-			return
 			}
 		}
 		if(this.current!=null){

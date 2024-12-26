@@ -15,6 +15,7 @@ class CraftStructureManager{
 		this.scroll = new ScrollVertical(x,y) 
 
 		this.put = new PutStructure()
+		this.delete = new ButtonLink(new DeleteStructure(),canvas.width-60, canvas.height/2, 100,50,'delete')
 
 		// It needed to make possible be active only one window
 		this.activeWindow = null 
@@ -53,6 +54,7 @@ class CraftStructureManager{
 			}
 		}
 		this.put.update()
+		this.delete.update()
 	}
 }
 

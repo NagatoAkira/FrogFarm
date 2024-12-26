@@ -83,8 +83,10 @@ class DeleteStructure{
 		}
 	}
 	update(){
-		this.filter()
-		this.delete()
-		this.draw()
+		if(this.isVisible){
+			this.filter()
+			this.delete()
+			this.draw()
+		}
 	}
 }

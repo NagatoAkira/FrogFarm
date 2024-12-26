@@ -11,9 +11,12 @@ class Furnace{
 		// Interface
 		let y_ = 90 // Difference in height to stop overlapping with inventory
 		this.transfer = new TransferCells()
-		this.transfer.addInput("input",new Cell(null,canvas.width/2-50, canvas.height/2-y_,50,50),true)
-		this.transfer.addOutput("output",new Cell(null,canvas.width/2+50, canvas.height/2-y_,50,50))
+		this.transfer.addInput("input",new Cell(null,canvas.width/2-50, canvas.height/2-y_-25,50,50),true)
+		this.transfer.addOutput("output",new Cell(null,canvas.width/2+50, canvas.height/2-y_-25,50,50))
 		this.transfer.addReceipt("fried berries", {"input":"berrybush"}, {"output":"berrybush"}, 60*5)
+
+		this.fuel = new FuelCell(new Cell(null, canvas.width/2-50,canvas.height/2-y_+60-25,50,50))
+		this.fuel.addReceipt("wood",60*10)
 
 		this.window = new Window(canvas.width/2,canvas.height/2-y_,250,150,[this.transfer])
 
@@ -99,10 +102,19 @@ class Furnace{
 			this.save.inventory.inProgress = false
 		}
 	}
+	checkFuel(){ // Check fuel presence to continue transfer 
+		if(!this.window.isVisible){return}
+
+		this.fuel.update()
+		this.transfer.isWork = this.fuel.time>0
+	}
 	update(){
 		if(!this.self.isVisible){return}
 		this.drawInteractAbility()
 		this.open()
+
+		this.checkFuel()
+
 		if(this.buttons.open.button.isVisible && this.window.isVisible){
 			this.buttons.open.button.isVisible = false
 		}

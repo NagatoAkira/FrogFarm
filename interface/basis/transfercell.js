@@ -8,11 +8,12 @@ class TransferCells{
 		this.receipts = []
 
 		this.time = 0 // Necessary time for full complete one cycle of transfer
-		this.inProgress = false // It will be activated after transfer progress start
 
 		// That (this.active) variable to view current proccesses 
 		this.active = {}
 		this.active.receipt = null // To view current active receipt in progress
+
+		this.isWork = true // To add more conditions of work out of this class
 	}
 	addInput(name,cell,condition){
 		// Condition to understand what type cells can be into
@@ -69,6 +70,11 @@ class TransferCells{
 	transfer(){
 	// Define receipt parameters
 	let receipt = this.autoSearchReceipt()
+	if(receipt==null){ // Check available of transfer
+		this.active.receipt = null
+		this.time = 0
+	}
+	
 	this.active.receipt = receipt
 	// Wait before transformation
 	if(this.active.receipt!=null){
@@ -109,6 +115,8 @@ class TransferCells{
 		this.updateAllCells()
 		this.checkConditions()
 
-		this.transfer()
+		if(this.isWork){
+			this.transfer()
+		}
 	}
 }

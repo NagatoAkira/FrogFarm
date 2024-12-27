@@ -64,3 +64,9 @@ setInterval(()=>{
 	camera.subprocess()
 },500)
 main()
+
+onresize = () => {
+	canvas.width = window.innerWidth
+	canvas.height = window.innerHeight
+	ctx.font = "15px Roboto"
+}

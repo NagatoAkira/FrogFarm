@@ -8,6 +8,8 @@ class GameObject{
 		this.width = width
 		this.height = height
 
+		
+
 		this.circle = {x:0, y:0, radius:this.width<this.height ? this.width/2 : this.height/2, isVisible:true} // Local parameters
 
 		this.color = 'green'
@@ -33,6 +35,7 @@ class GameObject{
 
 		// Deformate image to imitate damage (default must be equal to 1)
 		this.imageDeformation = {width:1, height:1} 
+		this.imageScale = 1 // This varialble for scale images in camera
 
 		this.flip = false
 
@@ -93,8 +96,10 @@ class GameObject{
 				ctx.scale(1, 1);
 			}
 			
-			ctx.drawImage(img.img,-w/2+img.x+w*(1-this.imageDeformation.width)/2,this.y-h/2+img.y+h*(1-this.imageDeformation.height),
-						  w*this.imageDeformation.width,h*this.imageDeformation.height)
+			ctx.drawImage(img.img,
+						  -w/2*this.imageScale+img.x+w*(1-this.imageDeformation.width)/2,
+						  this.y-h/2*this.imageScale+img.y+h*(1-this.imageDeformation.height),
+						  w*this.imageDeformation.width*this.imageScale,h*this.imageDeformation.height*this.imageScale)
 			ctx.restore()
 		}catch{
 		console.log("Something wrong in 'draw' gameobject method")
@@ -118,8 +123,9 @@ class GameObject{
 				h = img.height
 			}
 			ctx.drawImage(img,anim.w*parseInt(anim.curr), 0, anim.w, anim.h, 
-						  -w/2+anim.x+w*(1-this.imageDeformation.width)/2,this.y-h/2+anim.y+h*(1-this.imageDeformation.height), 
-						  w*this.imageDeformation.width, h*this.imageDeformation.height)
+						  -w/2*this.imageScale+anim.x+w*(1-this.imageDeformation.width)/2,
+						  this.y-h/2*this.imageScale+anim.y+h*(1-this.imageDeformation.height), 
+						  w*this.imageDeformation.width*this.imageScale, h*this.imageDeformation.height*this.imageScale)
 			ctx.restore()
 
 			if(invert){

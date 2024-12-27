@@ -3,6 +3,8 @@ class Camera{
 		this.x = canvas.width/2
 		this.y = canvas.height/2
 
+		this.scale = 1 // It created to save current scale and don't able player to scale infinitely
+
 		this.gameobjects = []
 		this.dropobjects = [] // Collectable objects 
 	}
@@ -12,6 +14,25 @@ class Camera{
 			gmobj.x += x
 			gmobj.y += y
 		}
+	}
+	zoom(scale){ // TEST: It doesn't work correctly We should fix it soon
+		if(scale==null){return}
+		if(scale==1 || scale==0){return}
+		for(let obj in this.gameobjects){
+			let gmobj = this.gameobjects[obj]
+			let vec = getVector(this.x,this.y,gmobj.x, gmobj.y)
+			let dist = getDistance(this.x, this.y, gmobj.x, gmobj.y)
+			gmobj.x = this.x + dist*vec.x/this.scale*scale
+			gmobj.y = this.y + dist*vec.y/this.scale*scale
+
+			gmobj.width = gmobj.width/this.scale*scale
+			gmobj.height = gmobj.height/this.scale*scale
+
+			gmobj.circle.radius = gmobj.circle.radius/this.scale*scale
+
+			gmobj.imageScale = this.scale
+		}
+		this.scale = scale
 	}
 	areaMovement(){ // Area where move player relative camera
 		let dist = getDistance(canvas.width/2, canvas.height/2, player.self.x, player.self.y) // Distance between player and area borders

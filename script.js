@@ -20,6 +20,7 @@ var berrybush01 = new BerryBush(250,150)
 var inventory = new Inventory()
 var healthbar = new HealthBar(30,30,5)
 var energybar = new EnergyBar(20,70,100)
+var zoombuttons = new ZoomButtons(canvas.width-30,65)
 
 var buttons = {openInventory: new ButtonLink(inventory,window.innerWidth-60, window.innerHeight-60,80,80,"Inventory",'sprites/animations/head.png')}
 
@@ -47,6 +48,7 @@ function main(){
  	// Inventory updates in buttonlink function as window object
 	healthbar.update()
 	energybar.update()
+	zoombuttons.update()
 
 	craftStructureSystem.update()
 

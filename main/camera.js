@@ -15,7 +15,7 @@ class Camera{
 			gmobj.y += y
 		}
 	}
-	zoom(scale){ // TEST: It doesn't work correctly We should fix it soon
+	zoom(scale){
 		if(scale==null){return}
 		if(scale==1 || scale==0){return}
 		for(let obj in this.gameobjects){

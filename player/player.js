@@ -17,8 +17,8 @@ class Player{
 	}
 	move(){
 		let vec = getVector(0,0,map.dir.x,map.dir.y)
-		this.self.x += vec.x * this.speed
-		this.self.y -= vec.y * this.speed
+		this.self.x += vec.x * this.speed*camera.scale
+		this.self.y -= vec.y * this.speed*camera.scale
 
 		this.velocity.x = vec.x
 		this.velocity.y = vec.y
@@ -73,7 +73,6 @@ class Player{
 			this.self.flip = false
 		}
 		}
-
 		// Frog Body
 		if(this.velocity.x != 0 || this.velocity.y != 0){
 			if(mouse.isPressed && Math.abs(this.velocity.x+mouse.x) > Math.abs(mouse.x)){
@@ -87,9 +86,9 @@ class Player{
 		// Tongue Start
 		ctx.beginPath()
 		if(this.self.flip){
-			ctx.arc(player.self.x+8, player.self.y, 12, 0, 2 * Math.PI, false)
+			ctx.arc(player.self.x+8*camera.scale, player.self.y, 12*camera.scale, 0, 2 * Math.PI, false)
 		}else{
-			ctx.arc(player.self.x-8, player.self.y, 12, 0, 2 * Math.PI, false)
+			ctx.arc(player.self.x-8*camera.scale, player.self.y, 12*camera.scale, 0, 2 * Math.PI, false)
 		}
 		ctx.fillStyle = '#EC6C6C'
 		ctx.fill()

@@ -97,9 +97,9 @@ class GameObject{
 			}
 			
 			ctx.drawImage(img.img,
-						  -w/2*this.imageScale+img.x+w*(1-this.imageDeformation.width)/2,
-						  this.y-h/2*this.imageScale+img.y+h*(1-this.imageDeformation.height),
-						  w*this.imageDeformation.width*this.imageScale,h*this.imageDeformation.height*this.imageScale)
+						  (-w/2+img.x+w*(1-this.imageDeformation.width)/2)*this.imageScale,
+						  this.y+(-h/2+img.y+h*(1-this.imageDeformation.height))*this.imageScale,
+						  w*this.imageDeformation.width*this.imageScale, h*this.imageDeformation.height*this.imageScale)
 			ctx.restore()
 		}catch{
 		console.log("Something wrong in 'draw' gameobject method")
@@ -123,8 +123,8 @@ class GameObject{
 				h = img.height
 			}
 			ctx.drawImage(img,anim.w*parseInt(anim.curr), 0, anim.w, anim.h, 
-						  -w/2*this.imageScale+anim.x+w*(1-this.imageDeformation.width)/2,
-						  this.y-h/2*this.imageScale+anim.y+h*(1-this.imageDeformation.height), 
+						  (-w/2+anim.x+w*(1-this.imageDeformation.width)/2)*this.imageScale,
+						  this.y+(-h/2+anim.y+h*(1-this.imageDeformation.height))*this.imageScale, 
 						  w*this.imageDeformation.width*this.imageScale, h*this.imageDeformation.height*this.imageScale)
 			ctx.restore()
 

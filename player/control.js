@@ -26,13 +26,8 @@ function defineMapDirection(){
 		map.dir.x = 0
 	}
 }
-// TEST: There I test work of zoom
-// So later when zoom will work correctly clean that
-var test = 1
+
 onkeydown = function(event){
-if(event.key=='+'){test+=0.01}
-if(event.key=='-'){test-=0.01}
-camera.zoom(test)
 switch(event.keyCode){
 	case(87):
 		map.key.up = true 

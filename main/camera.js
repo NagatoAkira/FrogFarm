@@ -18,6 +18,7 @@ class Camera{
 	zoom(scale){
 		if(scale==null){return}
 		if(scale==1 || scale==0){return}
+		// For GameObjects
 		for(let obj in this.gameobjects){
 			let gmobj = this.gameobjects[obj]
 			let vec = getVector(this.x,this.y,gmobj.x, gmobj.y)
@@ -31,6 +32,17 @@ class Camera{
 			gmobj.circle.radius = gmobj.circle.radius/this.scale*scale
 
 			gmobj.imageScale = this.scale
+		}
+		// For DropObjects
+		for(let obj in scene.dropobjects){
+			let drp = scene.dropobjects[obj]
+			let vec = getVector(this.x,this.y,drp.x, drp.y)
+			let dist = getDistance(this.x, this.y, drp.x, drp.y)
+			drp.x = this.x + dist*vec.x/this.scale*scale
+			drp.y = this.y + dist*vec.y/this.scale*scale
+
+			drp.width = drp.width/this.scale*scale
+			drp.height = drp.height/this.scale*scale
 		}
 		this.scale = scale
 	}

@@ -68,7 +68,8 @@ class PutStructure{
 
 		let self = this.structure.self
 		ctx.fillStyle = color
-		ctx.fillRect(self.x-self.width/2, self.y-self.height/2, self.width, self.height)
+		ctx.fillRect(self.x-self.width/2*camera.scale, self.y-self.height/2*camera.scale, 
+					 self.width*camera.scale, self.height*camera.scale)
 
 		ctx.globalAlpha = 1
 	}

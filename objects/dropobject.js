@@ -36,8 +36,8 @@ class DropObject{
 		if(this.dropTimer.frames == this.dropTimer.max-1){return}
 
 		let product = (this.dropTimer.frames/this.dropTimer.max)/((this.dropTimer.max+1)/2) 
-		this.x += product * dir
-		this.y += (product*dir)**2 
+		this.x += product * dir * camera.scale
+		this.y += (product*dir)**2 * camera.scale
 
 		
 		this.dropTimer.activate()

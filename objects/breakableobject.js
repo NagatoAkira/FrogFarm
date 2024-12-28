@@ -13,6 +13,7 @@ class BreakableObject{
 	destroyitself(){
 		if(this.self.isVisible && this.self.hp == 0){
 			this.self.isVisible = false
+			this.self.isDestroyed = true // Destroy that object
 			for(let drp in this.drop){
 				this.drop[drp].isVisible = true
 			}	

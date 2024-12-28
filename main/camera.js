@@ -74,8 +74,21 @@ class Camera{
 		}
 		}
 	}
+	destroy(){ // Full clear not usable object
+		for(let obj in this.gameobjects){
+			if(this.gameobjects[obj].isDestroyed){
+				delete this.gameobjects[obj]
+			}
+		}
+		for(let drp in this.dropobjects){
+			if(this.dropobjects[drp].isDestroyed){
+				delete this.dropobjects[drp]
+			}
+		}
+	}
 	update(){
 		this.playerMovement()
+		this.destroy()
 	}
 	subprocess(){
 		return null

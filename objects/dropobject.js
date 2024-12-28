@@ -22,6 +22,10 @@ class DropObject{
 
 		this.isUseable= false // If this object can be used there must be true
 
+		// This variable will clear this gameobject from all sources
+		// It activates in scene and camera objects
+		this.isDestroyed = false 
+
 		scene.dropobjects.push(this)
 		camera.dropobjects.push(this)
 	}

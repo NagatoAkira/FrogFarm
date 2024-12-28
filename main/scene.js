@@ -15,7 +15,25 @@ class Scene{
 			this.dropobjects[drp].update()
 		}
 		for(let str in this.structures){
+			if(this.structures[str])
 			this.structures[str].update()
+		}
+	}
+	destroy(){ // Full clear not usable object
+		for(let obj in this.gameobjects){
+			if(this.gameobjects[obj].isDestroyed){
+				delete this.gameobjects[obj]
+			}
+		}
+		for(let drp in this.dropobjects){
+			if(this.dropobjects[drp].isDestroyed){
+				delete this.dropobjects[drp]
+			}
+		}
+		for(let str in this.structures){
+			if(this.structures[str].self.isDestroyed){
+				delete this.structures[str]
+			}
 		}
 	}
 	detectRenderable(){ // Detect all gameobjects which must be rendered
@@ -30,6 +48,7 @@ class Scene{
 		}
 	}
 	update(){
+		this.destroy()
 		this.draw()
 	}
 	subprocess(){ // It works like update but with more time interval

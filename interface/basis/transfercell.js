@@ -81,7 +81,6 @@ class TransferCells{
 		if(this.time==0){
 			this.time = this.active.receipt.time
 		}
-		console.log(this.time)
 		this.time--
 	}
 	// Activate transfer

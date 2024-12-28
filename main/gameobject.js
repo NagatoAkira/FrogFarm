@@ -44,6 +44,10 @@ class GameObject{
 		this.collision = {}
 		this.collision.type = "round" // can be "round" or "square"
 
+		// This variable will clear this gameobject from all sources
+		// It activates in scene and camera objects
+		this.isDestroyed = false 
+
 		scene.gameobjects.push(this)
 		camera.gameobjects.push(this)
 	}

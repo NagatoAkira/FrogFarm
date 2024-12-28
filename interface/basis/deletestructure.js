@@ -64,7 +64,6 @@ class DeleteStructure{
 				break
 			}else{
 				this.current = null
-
 			}
 			}
 		}
@@ -78,6 +77,7 @@ class DeleteStructure{
 
 			if(this.button.isActive.by.click){
 				this.current.self.isVisible = false
+				this.current.self.isDestroyed = true
 				this.current = null
 			}
 		}

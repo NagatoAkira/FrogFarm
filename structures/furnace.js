@@ -62,6 +62,22 @@ class Furnace{
 			this.window.isVisible = false
 		}
 	}
+	drawProgress(){
+		if(!this.window.isVisible){return}
+		ctx.strokeStyle = 'blue'
+		ctx.beginPath()
+		// Fuel Progress
+		let start = 1.5*Math.PI
+		ctx.arc(this.window.x+50, this.window.y+35, 25, start, start+Math.PI*2*(this.fuel.time/this.fuel.max))
+		ctx.stroke()
+		// Transfer Progress
+		let progress = this.transfer.active.receipt!=null ? this.transfer.active.receipt.time : 0
+		progress = (progress-this.transfer.time)/progress
+		ctx.moveTo(this.window.x-20, this.window.y-25)
+		ctx.lineTo(this.window.x-20+progress*40, this.window.y-25)
+		ctx.stroke() 
+		ctx.closePath()
+	}
 	open(){
 		if(getDistance(player.self.x, player.self.y, this.self.x, this.self.y)<this.distanceActivation){
 			// Button update
@@ -107,11 +123,19 @@ class Furnace{
 
 		this.fuel.update()
 		this.transfer.isWork = this.fuel.time>0
+		// If fuel is ended progress of transfer will decrease
+		if(this.transfer.active.receipt!=null){
+		if(this.fuel.time==0 && this.transfer.time<this.transfer.active.receipt.time){
+			this.transfer.time++
+		}
+		}
 	}
 	update(){
 		if(!this.self.isVisible){return}
 		this.drawInteractAbility()
+		
 		this.open()
+		this.drawProgress()
 
 		this.checkFuel()
 

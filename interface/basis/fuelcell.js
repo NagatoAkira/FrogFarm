@@ -3,6 +3,7 @@ class FuelCell{
 		this.cell = cell
 
 		this.time = 0
+		this.max = 1
 
 		this.receipts = {}
 	}
@@ -18,6 +19,7 @@ class FuelCell{
 		if(time!=null && this.time==0){
 			this.cell.substruct(1)
 			this.time = time
+			this.max = time
 		}
 	}
 	update(){

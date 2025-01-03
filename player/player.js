@@ -40,8 +40,8 @@ class Player{
 			if(gmobj.collision.type == 'round'){
 				if(getDistance(gmobj.circle.x+gmobj.x, gmobj.circle.y+gmobj.y, this.self.x ,this.self.y) < gmobj.circle.radius){
 					let vec = getVector(gmobj.x, gmobj.y, this.self.x, this.self.y)
-					this.self.x = gmobj.x + vec.x*gmobj.circle.radius*camera.scale + 0.09
-					this.self.y = gmobj.y + vec.y*gmobj.circle.radius*camera.scale + 0.09
+					this.self.x = gmobj.x + vec.x*gmobj.circle.radius + 0.09
+					this.self.y = gmobj.y + vec.y*gmobj.circle.radius + 0.09
 				}
 			}
 			if(gmobj.collision.type == 'square'){
